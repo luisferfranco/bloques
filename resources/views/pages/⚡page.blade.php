@@ -15,7 +15,7 @@ new class extends Component
   public array $themeTokens = [];
   public $googleFontsUrl = '';
 
-  public function mount(Tenant $tenant, ?string $page = null):void
+  public function mount(Tenant $tenant, ?Page $page = null):void
   {
     $this->tenant = $tenant->load('themeVersion');
     app(CurrentTenant::class)->set($this->tenant);
@@ -27,13 +27,14 @@ new class extends Component
     $this->resolveThemeFonts();
 
     $this->page = $page
-      ? $tenant->pages()
-        ->where('slug', $page)
-        ->where('is_active', true)
-        ->firstOrFail()
-      : $tenant->pages()
+      ?? $tenant->pages()
         ->where('is_active', true)
         ->firstOrFail();
+
+    abort_unless(
+      $this->page->tenant_id === $tenant->id && $this->page->is_active,
+      404
+    );
 
     $this->blocks = $this->page->blocks()
       ->where('is_active', true)

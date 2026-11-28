@@ -27,5 +27,6 @@ Route::livewire('/{tenant:slug}/contacto', "pages::page")
   ->where('tenant', $tenantSlugPattern)
   ->name('pages.contacto');
 Route::livewire('/{tenant:slug}/{page:slug}', "pages::page")
+  ->scopeBindings()
   ->where('tenant', $tenantSlugPattern)
   ->name('pages.show');
