@@ -26,6 +26,11 @@ class HeroForm
           ->live()
           ->dehydrated(false)
           ->columnSpanFull(),
+        TextInput::make('name')
+          ->label('Nombre')
+          ->helperText("Este es el nombre de la sección para que tu la identifiques. No es visible en tu sitio de internet.")
+          ->required()
+          ->columnSpanFull(),
 
         Section::make('Contenido')
           ->columns(1)

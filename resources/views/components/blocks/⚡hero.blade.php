@@ -18,7 +18,7 @@ new class extends Component
 
 <section
   class="relative flex items-center w-full px-6 py-12 overflow-hidden isolate min-h-162"
-  style="background-color: {{ $meta->background_color ?? 'var(--background)' }}; color: {{ isset($meta->claro) ? '#eeeeee' : 'var(--foreground)' }}; font-family: var(--font-body);"
+  style="background-color: {{ $meta->background_color ?? 'var(--background)' }}; color: {{ $meta->claro ? '#eeeeee' : 'var(--foreground)' }}; font-family: var(--font-body);"
   >
   {{-- Imagen de fondo --}}
   @if ($meta->background_image ?? false)
@@ -32,7 +32,7 @@ new class extends Component
 
   {{-- Superposición oscura --}}
   @if ($meta->overlay ?? false)
-    <div class="absolute inset-0 -z-0 bg-black/50"></div>
+    <div class="absolute inset-0 z-0 bg-black/50"></div>
   @endif
 
   {{-- Contenido --}}
