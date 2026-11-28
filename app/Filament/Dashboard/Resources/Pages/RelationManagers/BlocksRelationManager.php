@@ -13,6 +13,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\DetachAction;
 use Filament\Actions\DissociateAction;
 use Filament\Actions\DissociateBulkAction;
 use Filament\Actions\EditAction;
@@ -103,69 +104,53 @@ class BlocksRelationManager extends RelationManager
         //
       ])
       ->headerActions([
-        CreateAction::make()
-          ->label('Crear Bloque')
-          ->icon('lucide-grid-2x2-plus')
-          ->mutateDataUsing(function (array $data) {
-              unset($data['ayuda']);
+        // CreateAction::make()
+        //   ->label('Crear Bloque')
+        //   ->icon('lucide-grid-2x2-plus')
+        //   ->mutateDataUsing(function (array $data) {
+        //       unset($data['ayuda']);
 
-              if (blank($data['name'] ?? null)) {
-                $data['name'] = BlockType::find($data['block_type_id'])->name ?? null;
-              }
+        //       if (blank($data['name'] ?? null)) {
+        //         $data['name'] = BlockType::find($data['block_type_id'])->name ?? null;
+        //       }
 
-              return $data;
-          })
-          ->using(function (CreateAction $action, array $data): Model {
-            $relationship = $action->getRelationship();
+        //       return $data;
+        //   })
+        //   ->using(function (CreateAction $action, array $data): Model {
+        //     $relationship = $action->getRelationship();
 
-            $sortOrder = $relationship->count() + 1;
+        //     $sortOrder = $relationship->count() + 1;
 
-            $record = new Block();
-            $record->fill($data);
+        //     $record = new Block();
+        //     $record->fill($data);
 
-            return $relationship->save($record, [
-              'sort_order' => $sortOrder,
-            ]);
-          }),
+        //     return $relationship->save($record, [
+        //       'sort_order' => $sortOrder,
+        //     ]);
+        //   }),
         AttachAction::make()
-          ->label('Asociar Bloque Existente')
-          ->icon('lucide-blocks')
+          ->label('Añadir un Bloque')
+          ->icon('lucide-link')
+          ->color('primary')
           ->preloadRecordSelect()
           ->recordSelectOptionsQuery(fn (Builder $query) =>
             $query->where('tenant_id', $this->getOwnerRecord()->tenant_id)
           )
-          ->recordSelect(fn (Select $select) => $select->preload()),
+          ->recordSelect(fn (Select $select) => $select->preload())
+          ->mutateFormDataUsing(function (array $data): array {
+            $data['sort_order'] = $this->getOwnerRecord()
+              ->blocks()
+              ->max('sort_order') + 1;
 
+            return $data;
+          }),
       ])
       ->recordActions([
-        EditAction::make()
-          ->iconButton(),
-        DissociateAction::make()
-          ->iconButton(),
-        DeleteAction::make()
-          ->iconButton(),
-        Action::make('config')
-          ->iconButton()
-          ->icon('heroicon-o-cog-8-tooth')
-          ->tooltip('Configurar Bloque')
-          ->url(function (Block $record): ?string {
-            $page = $record->blockType->configuration_class ?? null;
-
-            if (!$page) return null;
-
-            $config = "App\\Filament\\Dashboard\\Pages\\Blocks\\{$page}";
-            if (!class_exists($config)) return null;
-
-            return $config::getUrl([
-              'block' => $record->getKey(),
-            ]);
-          })
+        DetachAction::make()
+          ->label('Quitar')
+          ->icon('lucide-unlink'),
       ])
       ->toolbarActions([
-        BulkActionGroup::make([
-          DissociateBulkAction::make(),
-          DeleteBulkAction::make(),
-        ]),
       ]);
   }
 

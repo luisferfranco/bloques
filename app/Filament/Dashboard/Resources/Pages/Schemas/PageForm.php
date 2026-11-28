@@ -2,7 +2,6 @@
 
 namespace App\Filament\Dashboard\Resources\Pages\Schemas;
 
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
@@ -18,6 +17,7 @@ class PageForm
           ->label('Mostrar ayuda para los campos')
           ->live()
           ->default(true)
+          ->dehydrated(false)
           ->columnSpanFull(),
         TextInput::make('name')
           ->label('Nombre')
@@ -38,6 +38,7 @@ class PageForm
           ->required(),
         Textarea::make('description')
           ->label('Descripción')
+          ->rows(5)
           ->helperText(fn ($get) =>
             $get('ayuda')
             ? 'Esta es la descripción de la página, es para ti, no se usa en ningún lugar en el sitio'
