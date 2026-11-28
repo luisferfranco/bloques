@@ -123,8 +123,9 @@ new class extends Component
     <livewire:dynamic-component
       :is="$block->blockType->component"
       :block="$block"
+      :page="$page"
       :wire:key="'block-'.$block->id"
-    />
+      />
   @endforeach
 </div>
 
