@@ -2,19 +2,35 @@
 
 namespace App\Filament\Dashboard\Pages;
 
-use App\Models\PageType;
 use App\Models\Tenant;
-use App\Models\ThemeVersion;
+use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
-use Filament\Pages\Tenancy\RegisterTenant;
+use Filament\Pages\Page;
+use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\EmbeddedSchema;
+use Filament\Schemas\Components\Form;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\DB;
 
-class CreateTenant extends RegisterTenant
+class CreateTenant extends Page
 {
-  public static function getLabel(): string
+  protected static ?string $navigationLabel = 'Crear Nuevo Negocio';
+  protected static string|BackedEnum|null $navigationIcon = 'lucide-toolbox';
+  protected static ?string $title = 'Crear tenant';
+  protected static ?int $navigationSort = 1;
+
+  public ?array $data = [];
+
+  public function mount(): void
   {
-    return 'Crear Tenant';
+    $this->form->fill();
+  }
+
+  public function defaultForm(Schema $schema): Schema
+  {
+    return $schema
+      ->statePath('data');
   }
 
   public function form(Schema $schema): Schema
@@ -22,71 +38,79 @@ class CreateTenant extends RegisterTenant
     return $schema
       ->components([
         TextInput::make('name')
-          ->label('Nombre del Tenant')
+          ->label('Nombre')
           ->required()
           ->maxLength(255),
 
         TextInput::make('slug')
-          ->label('Identificador URL')
+          ->label('Slug')
           ->required()
+          ->alphaDash()
           ->maxLength(255)
-          ->rules([
-            'alpha_dash',
-            'unique:tenants,slug',
-          ]),
+          ->unique(
+            table: Tenant::class,
+            column: 'slug',
+          ),
       ]);
   }
 
-  protected function handleRegistration(array $data): Tenant
+  public function content(Schema $schema): Schema
   {
-    return DB::transaction(function () use ($data): Tenant {
-      // 1. Crear tenant
+    return $schema
+      ->components([
+          Form::make([
+              EmbeddedSchema::make('form'),
+          ])
+          ->id('form')
+          ->livewireSubmitHandler('create')
+          ->footer([
+            Actions::make([
+              Action::make('create')
+                ->label('Crear tenant')
+                ->submit('create'),
+            ]),
+          ]),
+        ]);
+  }
 
-    $themeVersion = ThemeVersion::query()
-      ->latest('version')
-      ->firstOrFail();
+  public function create(): void
+  {
+    $data = $this->form->getState();
 
-      $tenant = Tenant::create([
-        'name' => $data['name'],
-        'slug' => $data['slug'],
-        'is_active' => true,
-        'theme_version_id' => $themeVersion->id,
-      ]);
+    $data['theme_version_id'] = 1;
+    $data['meta'] = ['typography'  => [
+                      'preset'    => 'inter',
+                    ]];
 
-      // 2. Asociar usuario autenticado
+    $tenant = DB::transaction(function () use ($data) {
+      $tenant = Tenant::create($data);
       $tenant->users()->attach(auth()->id(), [
-          'is_owner' => true,
+        'is_owner' => true,
       ]);
-
-      // 3. Obtener los cuatro tipos de página
       $initialPages = ['inicio', 'nosotros', 'servicios', 'contacto'];
-      $pageTypes = PageType::query()
-        ->whereIn('slug', $initialPages)
-        ->get();
 
-      if ($pageTypes->count() !== count($initialPages)) {
-        throw new \LogicException(
-          'No se encontraron todos los tipos de página iniciales.'
-        );
-      }
-
-      // 4. Crear las cuatro páginas asociadas al tenant
       foreach ($initialPages as $index => $page) {
-        $pageType = PageType::where('slug', $page)
-          ->first();
-
-        $tenant->pages()->create([
-          'page_type_id'  => $pageType->id,
-          'name'          => $pageType->name,
-          'slug'          => $pageType->slug,
-          'description'   => $pageType->description,
+        $p = $tenant->pages()->updateOrCreate([
+          'slug'          => $page,
+          'tenant_id'     => $tenant->id
+        ], [
+          'name'          => $page,
           'is_active'     => true,
-          'is_system'     => true,
+          'is_system'     => $page == 'contacto',
           'sort_order'    => $index+1,
         ]);
+
+        DB::update(
+          'UPDATE pages SET tenant_id = ? WHERE id = ?',
+          [$tenant->id, $p->id]
+        );
       }
 
       return $tenant;
     });
+
+    $this->redirect("/dashboard/{$tenant->slug}");
   }
+
+
 }

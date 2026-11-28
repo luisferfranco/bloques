@@ -2,6 +2,11 @@
 
 return [
   'display' => [
+    'inter' => [
+      'name' => 'Inter',
+      'family' => 'Inter',
+      'weights' => [400, 500, 600, 700],
+    ],
     'carter-one' => [
       'name' => 'Carter One',
       'family' => 'Carter One',
@@ -10,11 +15,6 @@ return [
     'oswald' => [
       'name' => 'Oswald',
       'family' => 'Oswald',
-      'weights' => [400, 500, 600, 700],
-    ],
-    'inter' => [
-      'name' => 'Inter',
-      'family' => 'Inter',
       'weights' => [400, 500, 600, 700],
     ],
     'anton' => [

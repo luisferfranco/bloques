@@ -2,7 +2,6 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Dashboard\Pages\CreateTenant;
 use App\Models\Tenant;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -34,7 +33,6 @@ class DashboardPanelProvider extends PanelProvider
         Tenant::class,
         slugAttribute: 'slug',
       )
-      ->tenantRegistration(CreateTenant::class)
       ->colors([
         'primary' => Color::Amber,
       ])
