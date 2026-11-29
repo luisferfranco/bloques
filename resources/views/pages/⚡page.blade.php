@@ -5,6 +5,7 @@ use App\Models\Tenant;
 use App\Models\ThemeVersion;
 use App\Support\CurrentTenant;
 use Livewire\Component;
+use Illuminate\Support\Facades\Storage;
 
 new class extends Component
 {
@@ -14,6 +15,8 @@ new class extends Component
   public $blocks;
   public array $themeTokens = [];
   public $googleFontsUrl = '';
+  public $navigationPages;
+  public ?string $faviconUrl = null;
 
   public function mount(Tenant $tenant, ?Page $page = null):void
   {
@@ -29,12 +32,22 @@ new class extends Component
     $this->page = $page
       ?? $tenant->pages()
         ->where('is_active', true)
+        ->orderBy('sort_order')
         ->firstOrFail();
 
     abort_unless(
       $this->page->tenant_id === $tenant->id && $this->page->is_active,
       404
     );
+
+    $this->navigationPages = $this->tenant->pages()
+      ->where('is_active', true)
+      ->orderBy('sort_order')
+      ->get();
+
+    $this->faviconUrl = $this->tenant->favicon
+      ? Storage::disk('public')->url($this->tenant->favicon)
+      : null;
 
     $this->blocks = $this->page->blocks()
       ->where('is_active', true)
@@ -55,7 +68,7 @@ new class extends Component
     $defaultPreset = config('theme-fonts.default', 'inter');
     $presetId = $this->tenant->meta['typography']['preset'] ?? $defaultPreset;
 
-    logger()->info('Preset ID: ' . $presetId);
+    // logger()->info('Preset ID: ' . $presetId);
 
     $preset = config("theme-fonts.presets.{$presetId}")
       ?? config("theme-fonts.presets.{$defaultPreset}");
@@ -119,7 +132,13 @@ new class extends Component
   style="{{ collect($themeTokens)
     ->map(fn ($value, $key) => "--{$key}: {$value}")
     ->implode('; ') }}"
-  >
+    >
+  <x-navbar
+    :tenant="$tenant"
+    :pages="$navigationPages"
+    :current-page="$page"
+    />
+
   @foreach ($this->blocks as $block)
     <livewire:dynamic-component
       :is="$block->blockType->component"
@@ -131,6 +150,10 @@ new class extends Component
 </div>
 
 @assets
+  @if ($faviconUrl)
+    <link rel="icon" href="{{ $faviconUrl }}">
+  @endif
+
   @if ($googleFontsUrl !== '')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

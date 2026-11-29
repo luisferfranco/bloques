@@ -8,6 +8,10 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+[x-cloak] {
+  display: none !important;
+}
+
 :root {
   --primary: #2563eb;
   --primary-foreground: #ffffff;
