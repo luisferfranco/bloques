@@ -8,12 +8,14 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListPages extends ListRecords
 {
-    protected static string $resource = PageResource::class;
+  protected static string $resource = PageResource::class;
 
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make(),
-        ];
-    }
+  protected function getHeaderActions(): array
+  {
+    return [
+      CreateAction::make()
+        ->label('Crear Página')
+        ->icon('lucide-globe-plus'),
+    ];
+  }
 }

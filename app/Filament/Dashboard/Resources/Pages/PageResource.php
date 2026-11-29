@@ -19,7 +19,8 @@ class PageResource extends Resource
   protected static ?string $model = Page::class;
   protected static ?string $modelLabel = 'página';
   protected static ?string $pluralModelLabel = 'páginas';
-  protected static string|BackedEnum|null $navigationIcon = 'lucide-layers';
+  protected static string|BackedEnum|null $navigationIcon = 'lucide-panel-top';
+  protected static ?int $navigationSort = 3;
 
   protected static ?string $recordTitleAttribute = 'name';
 

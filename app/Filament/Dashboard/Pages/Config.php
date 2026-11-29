@@ -20,6 +20,7 @@ class Config extends Page implements HasSchemas
   protected static ?string $title = 'Configuración';
   protected string $view = 'filament.dashboard.pages.config';
   protected static string|BackedEnum|null $navigationIcon = 'lucide-cog';
+  protected static ?int $navigationSort = 2;
 
   public ?array $data = [];
 
