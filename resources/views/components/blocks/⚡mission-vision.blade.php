@@ -15,12 +15,12 @@ new class extends Component
 ?>
 
 <section
-  class="mx-auto grid w-full max-w-[var(--container-width)] grid-cols-1 md:grid-cols-2 gap-6 py-8 px-4 md:px-8 text-(--foreground)"
+  class="mx-auto grid w-full max-w-[var(--container-width)] grid-cols-1 md:grid-cols-2 gap-6 py-8 text-(--foreground)"
   style="font-family: var(--font-body)"
   >
 
   <article
-    class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--background)] p-6 shadow-sm"
+    class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card-background)] p-6 shadow-sm"
     >
 
     <h2 class="text-2xl font-bold text-[var(--primary)] mb-4"
@@ -35,7 +35,7 @@ new class extends Component
   </article>
 
   <article
-    class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--background)] p-6 shadow-sm"
+    class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card-background)] p-6 shadow-sm"
     >
 
     <h2 class="text-2xl font-bold text-[var(--primary)] mb-4"

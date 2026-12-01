@@ -25,7 +25,7 @@ class ThemeVersionSeeder extends Seeder
       'secondary-foreground'  => '#0f172a',
       'accent'                => '#0ea5e9',
       'accent-foreground'     => '#ffffff',
-      'background'            => '#ffffff',
+      'background'            => '#ebf1ea',
       'foreground'            => '#0f172a',
       'muted'                 => '#f1f5f9',
       'muted-foreground'      => '#64748b',
@@ -38,7 +38,7 @@ class ThemeVersionSeeder extends Seeder
       'info'                  => '#0284c7',
 
       // Surfaces
-      'surface'               => '#ffffff',
+      'surface'               => '#ebf1ea',
       'surface-raised'        => '#ffffff',
       'surface-sunken'        => '#f8fafc',
       'surface-overlay'       => '#ffffff',
@@ -74,17 +74,17 @@ class ThemeVersionSeeder extends Seeder
       'page-padding-y'         => '2rem',
 
       // Components
-      'card-background'       => '#ffffff',
-      'card-border'           => '#e2e8f0',
+      'card-background'       => '#f7f8f6',
+      'card-border'           => '#cad1c7',
       'card-radius'           => '0.75rem',
       'card-shadow'           => '0 1px 3px rgb(0 0 0 / 0.1)',
       'input-background'      => '#ffffff',
       'input-radius'          => '0.5rem',
       'badge-radius'          => '9999px',
-      'divider-color'         => '#e2e8f0',
+      'divider-color'         => '#cad1c7',
     ];
 
-    ThemeVersion::firstOrCreate(
+    ThemeVersion::updateOrCreate(
       [
         'theme_id' => $theme->id,
         'version' => '1.0.0',

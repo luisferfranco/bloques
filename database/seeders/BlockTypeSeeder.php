@@ -46,6 +46,15 @@ class BlockTypeSeeder extends Seeder
         'is_active' => true,
         'is_premium' => false,
       ],
+      [
+        'name' => 'Estadísticas',
+        'slug' => 'stats',
+        'description' => 'Sección para mostrar estadísticas.',
+        'component' => 'blocks.stats',
+        'configuration_class' => 'Stats',
+        'is_active' => true,
+        'is_premium' => false,
+      ],
     ];
 
     foreach ($types as $type) {
