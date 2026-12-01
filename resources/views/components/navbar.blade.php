@@ -91,7 +91,7 @@
         <a
           href="{{ $url }}"
           @if ($isActive) aria-current="page" @endif
-          class="rounded-md px-3 py-2 text-sm font-medium transition-colors"
+          class="rounded-md px-3 py-2 text-sm font-medium transition-colors tracking-wide"
           style="
             color: {{ $isActive
               ? 'var(--primary)'
@@ -101,7 +101,7 @@
               : 'transparent' }};
           "
         >
-          {{ $navPage->name }}
+          {{ strtoupper($navPage->name) }}
         </a>
       @endforeach
     </nav>

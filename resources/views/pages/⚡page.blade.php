@@ -128,11 +128,7 @@ new class extends Component
 };
 ?>
 
-<div
-  style="{{ collect($themeTokens)
-    ->map(fn ($value, $key) => "--{$key}: {$value}")
-    ->implode('; ') }}"
-    >
+<div>
   <x-navbar
     :tenant="$tenant"
     :pages="$navigationPages"
@@ -150,6 +146,14 @@ new class extends Component
 </div>
 
 @assets
+  <style>
+    :root {
+      @foreach ($themeTokens as $key => $value)
+        --{{ $key }}: {{ $value }};
+      @endforeach
+    }
+  </style>
+
   @if ($faviconUrl)
     <link rel="icon" href="{{ $faviconUrl }}">
   @endif

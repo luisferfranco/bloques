@@ -11,7 +11,13 @@
         @livewireStyles
 
     </head>
-    <body style="font-family: var(--font-body); background-color: var(--background); color: var(--foreground)">
+    <body
+      style="
+        font-family: var(--font-body);
+        color: var(--foreground);
+        background-color: var(--background)
+      "
+      >
         {{ $slot }}
         @livewireScripts
     </body>
