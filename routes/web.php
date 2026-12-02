@@ -2,9 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-  return view('welcome');
-});
+Route::livewire('/', 'pages::home')->name('home');
 
 // Páginas reservadas en config/routing.php
 $reservedTenantSlugs = implode(
