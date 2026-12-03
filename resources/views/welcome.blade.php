@@ -355,6 +355,7 @@
               <h2 class="font-headline-lg text-headline-lg font-bold text-white">Un plan para cada taller</h2>
               <p class="font-body-sm text-body-sm text-[#94a3b8]">Sin letra pequeña. Cancela cuando quieras en un solo clic.</p>
             </div>
+
             <!-- Toggle Monthly / Annual -->
             <div class="flex justify-center">
               <div class="bg-[#0b0f17] border border-[#233146] p-1 rounded-full flex items-center gap-1">
@@ -367,6 +368,7 @@
                 </button>
               </div>
             </div>
+
             <!-- Pricing Cards -->
             <div class="flex flex-col gap-space-md">
               <!-- Plan Básico -->
@@ -445,6 +447,10 @@
                       Empezar con Taller Estrella
                     </button>
                   </div>
+
+
+
+
                   <!-- Plan Multisede -->
                   <div class="bg-[#16202e] border border-[#233146] p-space-md rounded-xl shadow-md flex flex-col gap-space-sm">
                     <div class="flex justify-between items-center">

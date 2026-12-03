@@ -33,6 +33,10 @@
   --marketing-surface-high: #1c2636;
   --marketing-surface-highest: #233146;
 
+  --marketing-card-container-background: #111823;
+  --marketing-card-background: #16202e;
+  --marketing-card-border: #212f43;
+
   /* Text */
   --marketing-foreground: #f8fafc;
   --marketing-muted: #94a3b8;
