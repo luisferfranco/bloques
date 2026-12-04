@@ -54,9 +54,5 @@
       </li>
     @endforeach
   </ul>
-
-
-
-
   {{ $slot }}
 </div>

@@ -246,10 +246,18 @@ class extends Component
           'Acceso desde cualquier dispositivo móvil.'
         ]"
         >
+        <div class="flex flex-col items-center">
+          <a href="#" class="mt-4 block text-sm px-4 py-2 rounded-lg uppercase bg-gradient-to-r from-[var(--marketing-gradient-start)] to-[var(--marketing-gradient-end)] text-[var(--marketing-foreground)] font-semibold hover:bg-[var(--marketing-accent-hover)] transition">
+            Inicia tu prueba de 14 días
+            <x-lucide-road class="inline-block w-4 h-4 ml-2" />
+          </a>
+          <p class="text-xs mt-4 text-center text-[var(--marketing-muted)]">No necesitas tarjeta de crédito. Ponlo a funcionar en menos de 10 minutos. Sin compromisos de largo plazo. Una vez terminado el periodo de prueba, si no contratas, tu plan se migrará automáticamente al plan gratuito.</p>
+        </div>
+
       </x-marketing.plan>
       <x-marketing.plan
         pretitle="Hay mucho más"
-        title="Planes personalizados"
+        title="Planes y Servicios personalizados"
         description="Llámanos para hacerte un plan a tu medida, algunos de los servicios adicionales que proveemos son:"
         price="Llamar"
         :features="[
@@ -259,7 +267,12 @@ class extends Component
           'Galerías de trabajos anteriores (mucho más almacenamiento).',
           'Bloques exclusivos para ti',
         ]"
-      />
+        >
+        <a href="#" class="mt-4 block px-4 py-2 rounded-lg uppercase bg-gradient-to-r from-[var(--marketing-gradient-start)] to-[var(--marketing-gradient-end)] text-[var(--marketing-foreground)] font-semibold hover:bg-[var(--marketing-accent-hover)] transition">
+          <x-lucide-phone-call class="inline-block w-4 h-4 ml-2" />
+          Contactanos
+        </a>
+      </x-marketing.plan>
 </div>
   </section>
 
