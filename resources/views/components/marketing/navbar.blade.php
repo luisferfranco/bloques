@@ -3,7 +3,7 @@
 
     {{-- Logo --}}
     <a href="{{ url('/') }}" class="flex items-center gap-2">
-      <img src="/img/progarage.jpg" class="h-16 w-auto" />
+      <img src="/img/garagepro.png" class="h-16 w-auto" />
 
       <span class="text-xl font-bold tracking-tight">
         blocks<span class="text-[#ff6b00]">.</span>
