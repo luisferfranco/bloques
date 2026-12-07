@@ -34,6 +34,11 @@
       text-[var(--secondary-foreground)]
       hover:opacity-90
     ',
+    'accent' => '
+      bg-[var(--marketing-accent)]
+      text-[var(--marketing-accent-foreground)]
+      hover:opacity-90
+    ',
     'outline' => '
       border border-[var(--border)]
       text-[var(--foreground)]
@@ -101,7 +106,7 @@
       </svg>
     @endif
 
-    {{ $label ?? $slot }}
+    {{ $slot ?? $label }}
   </a>
 @else
   <button
@@ -135,7 +140,6 @@
         />
       </svg>
     @endif
-
-    {{ $label ?? $slot }}
+    {{ $slot ?? $label }}
   </button>
 @endif

@@ -4,6 +4,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::livewire('/', 'pages::home')->name('home');
 
+// Rutas de Auth
+Route::livewire('/register', 'pages::auth.register')->name('auth.register');
+
+
 // Páginas reservadas en config/routing.php
 $reservedTenantSlugs = implode(
   '|',
