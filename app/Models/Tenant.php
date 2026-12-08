@@ -35,4 +35,13 @@ class Tenant extends Model
   public function blocks(): HasMany {
     return $this->hasMany(Block::class);
   }
+
+  public function hasCompletedInitialSetup(): bool
+  {
+    return $this->address !== null
+      && $this->lat       !== null
+      && $this->lon       !== null
+      && $this->phone     !== null
+      && $this->whatsapp  !== null;
+  }
 }
