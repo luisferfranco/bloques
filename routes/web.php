@@ -6,6 +6,7 @@ Route::livewire('/', 'pages::home')->name('home');
 
 // Rutas de Auth
 Route::livewire('/register', 'pages::auth.register')->name('auth.register');
+Route::livewire('/login', 'pages::auth.login')->name('auth.login');
 
 
 // Páginas reservadas en config/routing.php

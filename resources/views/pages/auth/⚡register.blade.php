@@ -11,15 +11,17 @@ new
 #[Layout('layouts.empty')]
 class extends Component
 {
-  public $nombre;
-  public $taller;
-  public $slug;
   public $email;
   public $password;
 
   public function mount() {
     if (Auth::check()) {
-      $this->redirect('/dashboard');
+      // Primer tenant del usuario
+      $tenant = Auth::user()
+        ->tenants()
+        ->where('is_active', true)
+        ->first();
+      $this->redirect("/dashboard/{$tenant->slug}");
     }
   }
 
@@ -64,20 +66,17 @@ class extends Component
 ?>
 
 <div class="flex items-center justify-center min-h-screen">
-  {{-- Encabezado --}}
-  <nav class="bg-[var(--marketing-surface-high)] w-full border-b border-[var(--marketing-border)] flex justify-between p-8 fixed top-0 left-0">
-    <a href="/">
-      <img src="/img/garagepro.png" class="h-16 w-auto" />
-    </a>
-  </nav>
+  <x-marketing.auth-navbar />
 
   <form
     class="flex flex-col min-w-3xl max-w-3xl justify-center"
     wire:submit='registrar'
     >
     <div class="flex items-center justify-between pb-6 mb-6 border-b border-[var(--marketing-border)]">
-      <p class="font-bold tex-white">Crear Cuenta</p>
-      <p class="text-[var(--marketing-muted)]"><a href="/login" class="text-[var(--marketing-accent)]">Iniciar Sesión</a></p>
+      <p class="font-bold text-[var(--marketing-foreground)]">Crear Cuenta</p>
+      <div class="px-2 py-1 rounded bg-[var(--marketing-card-background)] text-[var(--marketing-muted)] border border-[var(--marketing-border)]">
+        <a href="/login" class="text-[var(--marketing-accent)]">Iniciar Sesión</a>
+      </div>
     </div>
 
     {{-- Tarjeta de Registro --}}
