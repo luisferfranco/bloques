@@ -14,8 +14,9 @@ class Tenant extends Model
   public function casts(): array
   {
     return [
-      'is_active' => 'boolean',
-      'meta'      => 'array',
+      'is_active'     => 'boolean',
+      'is_published'  => 'boolean',
+      'meta'          => 'array',
     ];
   }
 

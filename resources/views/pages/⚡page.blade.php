@@ -18,6 +18,9 @@ new class extends Component
   public $navigationPages;
   public ?string $faviconUrl = null;
 
+  public $reservado;
+  public $warning;
+
   public function mount(Tenant $tenant, ?Page $page = null):void
   {
     $this->tenant = $tenant->load('themeVersion');
@@ -28,6 +31,12 @@ new class extends Component
 
     $this->themeTokens = $this->tenant->themeVersion->tokens ?? [];
     $this->resolveThemeFonts();
+
+    // verificar si el usuario firmado pertenece al tenant actual. La verificación se hace mediante la relación tenants del usuario
+    $this->warning = auth()->check() && auth()->user()->tenants->contains($this->tenant->id) && !$this->tenant->is_published;
+
+    // Si el taller no está publicado (is_published) y el usuario no pertenece al tenant, se mostrará el mensaje de "reservado"
+    $this->reservado = !$this->warning && !$this->tenant->is_published;
 
     $this->page = $page
       ?? $tenant->pages()
@@ -129,20 +138,46 @@ new class extends Component
 ?>
 
 <div>
-  <x-navbar
-    :tenant="$tenant"
-    :pages="$navigationPages"
-    :current-page="$page"
-    />
+  @if ($this->warning)
+    <div
+      class="w-full bg-yellow-500 p-8 flex justify-between items-center"
+      >
+      <x-lucide-alert-triangle class="w-8 h-8 text-red-800 mr-4" />
+      <div class="flex-1">
+        <p><strong>Atención:</strong></p>
+        <p>El taller aún no está publicado, esta vista de edición únicamente la pueden ver los usuarios que pertenecen al negocio actual.</p>
+        <p>Si deseas que sea visible para todo público, hazlo en el <a href="/dashboard/{{ $tenant->slug }}" class="text-indigo-600 hover:underline">panel de control</a>, en la sección de configuración.</p>
+      </div>
+    </div>
+  @endif
 
-  @foreach ($this->blocks as $block)
-    <livewire:dynamic-component
-      :is="$block->blockType->component"
-      :block="$block"
-      :page="$page"
-      :wire:key="'block-'.$block->id"
+  @if ($reservado)
+    <div class="w-full md:max-w-3xl md:min-w-3xl h-screen flex items-center justify-center bg-[var(--color-background)] md:mx-auto">
+      <div class="bg-gray-300 border border-gray-500 p-6 rounded-lg shadow-md">
+        <a href="/" class="flex justify-center">
+          <img src="/img/garagepro.png" class="h-24 w-auto mb-2">
+        </a>
+        <p>Esta dirección está reservada y en construcción, en unos días podras acceder a ella.</p>
+        <p class="mt-4">Mientras tanto, explora nuestro <a href="/" class="text-indigo-600 hover:underline">sitio web</a>, y si tienes un taller, <a href="/register" class="text-indigo-600 hover:underline">regístrate</a> para ponerlo en nuestra plataforma.</p>
+      </div>
+    </div>
+  @else
+    <x-navbar
+      :tenant="$tenant"
+      :pages="$navigationPages"
+      :current-page="$page"
       />
-  @endforeach
+
+    @foreach ($this->blocks as $block)
+      <livewire:dynamic-component
+        :is="$block->blockType->component"
+        :block="$block"
+        :page="$page"
+        :wire:key="'block-'.$block->id"
+        />
+    @endforeach
+  @endif
+
 </div>
 
 @assets
