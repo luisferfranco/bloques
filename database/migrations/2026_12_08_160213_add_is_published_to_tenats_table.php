@@ -13,6 +13,7 @@ return new class extends Migration
   {
     Schema::table('tenants', function (Blueprint $table) {
       $table->string('address')->nullable();
+      $table->string('email')->nullable();
       $table->string('lat')->nullable();
       $table->string('lon')->nullable();
       $table->string('phone')->nullable();
@@ -27,7 +28,7 @@ return new class extends Migration
   public function down(): void
   {
     Schema::table('tenants', function (Blueprint $table) {
-      $table->dropColumn(['is_published', 'address', 'lat', 'lon', 'phone', 'whatsapp']);
+      $table->dropColumn(['is_published', 'address', 'email', 'lat', 'lon', 'phone', 'whatsapp']);
     });
   }
 };

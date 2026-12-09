@@ -2,81 +2,102 @@
 
 namespace App\Filament\Dashboard\Pages;
 
-use Filament\Facades\Filament;
+use App\Models\ThemeVersion;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
-use Filament\Notifications\Notification;
-use Filament\Pages\Page;
-use BackedEnum;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Pages\Tenancy\EditTenantProfile;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Concerns\InteractsWithSchemas;
-use Filament\Schemas\Contracts\HasSchemas;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
 
-class Config extends Page implements HasSchemas
+class Config extends EditTenantProfile
 {
-  use InteractsWithSchemas;
-
-  protected static ?string $navigationLabel = 'Configuración';
-  protected static ?string $title = 'Configuración';
-  protected string $view = 'filament.dashboard.pages.config';
-  protected static string|BackedEnum|null $navigationIcon = 'lucide-cog';
-  protected static ?int $navigationSort = 2;
-
-  public ?array $data = [];
-
-  public function mount(): void
+  public static function getLabel(): string
   {
-    $tenant = Filament::getTenant();
-
-    $this->form->fill([
-      'typography' => [
-        'preset' => data_get(
-          $tenant->settings,
-          'typography.preset',
-          config('theme-fonts.default'),
-        ),
-      ],
-    ]);
+    return 'Configuración';
   }
 
   public function form(Schema $schema): Schema
   {
     return $schema
       ->components([
-        Section::make('Tipografía')
-          ->description('Selecciona la combinación tipográfica de tu sitio.')
-          ->schema([
-            Select::make('typography.preset')
-              ->label('Combinación tipográfica')
-              ->options(
-                collect(config('theme-fonts.presets'))
-                  ->mapWithKeys(fn (array $preset, string $key) => [
-                    $key => $preset['name'],
-                  ])
-                  ->all()
-              )
-              ->required(),
+        Section::make('Publicar tu sitio')
+          ->components([
+            Toggle::make('is_published')
+              ->label('Publicar sitio')
+              ->helperText('Activa esta opción para que tu sitio web sea visible públicamente.')
           ]),
-      ])
-      ->statePath('data');
-  }
-
-  public function save(): void
-  {
-    $data = $this->form->getState();
-
-    $tenant = Filament::getTenant();
-    $settings = $tenant->settings ?? [];
-
-    $settings['typography']['preset'] = $data['typography']['preset'];
-
-    $tenant->update([
-      'meta' => $settings,
-    ]);
-
-    Notification::make()
-      ->title('Configuración guardada')
-      ->success()
-      ->send();
+        Tabs::make('Tabs')
+          ->tabs([
+            Tab::make('Presentación')
+              ->columns(2)
+              ->schema([
+                FileUpload::make('logo')
+                  ->label('Logo')
+                  ->image()
+                  ->directory('logos')
+                  ->visibility('public'),
+                FileUpload::make('favicon')
+                  ->label('Favicon')
+                  ->image()
+                  ->directory('favicons')
+                  ->visibility('public'),
+                Select::make('theme_version_id')
+                  ->label('Tema')
+                  ->options(
+                    ThemeVersion::query()
+                      ->where('is_published', true)
+                      ->with('theme')
+                      ->get()
+                      ->mapWithKeys(fn (ThemeVersion $version) => [
+                        $version->id => "{$version->theme->name} {$version->version}"
+                      ])
+                  ),
+                Select::make('meta.typography.preset')
+                  ->label('Combinación tipográfica')
+                  ->options(
+                    collect(config('theme-fonts.presets'))
+                      ->mapWithKeys(fn (array $preset, string $key) => [
+                        $key => $preset['name'],
+                      ])
+                      ->all()
+                  )
+                  ->required(),
+              ]),
+            Tab::make('Contacto')
+              // ->description('Toda esta información es opcional, pero si la llenas, se presentará en tu página de contacto, para que los visitantes puedan comunicarse contigo fácilmente.')
+              ->columns(2)
+              ->schema([
+                Textarea::make('address')
+                  ->label('Dirección')
+                  ->rows(5),
+                Grid::make()
+                  ->columns(1)
+                  ->components([
+                    TextInput::make('email')
+                      ->label('Correo electrónico'),
+                    TextInput::make('phone')
+                      ->label('Teléfono'),
+                    TextInput::make('whatsapp')
+                      ->label('WhatsApp'),
+                  ]),
+              ]),
+            Tab::make('Ubicación')
+              // ->description('Si proporcionas estos datos, podremos mostrar la ubicación de tu negocio en un mapa.')
+              ->columns(2)
+              ->schema([
+                TextInput::make('lat')
+                  ->label('Latitud'),
+                TextInput::make('lon')
+                  ->label('Longitud'),
+              ])
+          ]),
+      ]);
   }
 }

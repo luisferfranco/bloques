@@ -1,5 +1,6 @@
 <?php
 
+use App\Filament\Dashboard\Pages\Config;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Placeholder;
 use Filament\Infolists\Components\TextEntry;
@@ -12,6 +13,7 @@ use Livewire\Component;
 new class extends Component implements HasSchemas
 {
   use InteractsWithSchemas;
+
   public $tenant;
 
   public function mount($tenant)
@@ -72,7 +74,7 @@ new class extends Component implements HasSchemas
           Action::make('configure')
             ->label('Configurar')
             ->icon('lucide-cog')
-            ->url(fn() => url("/dashboard/{$this->tenant->slug}/config"))
+            ->url(fn() => url(Config::getUrl()))
             ->button()
         ])
       ]);

@@ -2,11 +2,13 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Dashboard\Pages\Config;
 use App\Models\Tenant;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -33,6 +35,7 @@ class DashboardPanelProvider extends PanelProvider
         Tenant::class,
         slugAttribute: 'slug',
       )
+      ->tenantProfile(Config::class)
       ->colors([
         'primary' => Color::Amber,
       ])
@@ -65,6 +68,16 @@ class DashboardPanelProvider extends PanelProvider
       ])
       ->authMiddleware([
         Authenticate::class,
+      ])
+      ->navigationItems([
+        NavigationItem::make('Configuración')
+          ->label('Configuración')
+          ->icon('lucide-cog')
+          ->url(fn (): string => Config::getUrl())
+          ->isActiveWhen(fn (): bool => request()->routeIs(
+            'filament.dashboard.tenant.profile'
+          ))
+          ->sort(2),
       ]);
   }
 }
