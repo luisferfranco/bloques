@@ -26,7 +26,7 @@ Route::livewire('/{tenant:slug}', "pages::page")
   ->name('pages.home');
 
 // Cualquier otra página del tenant
-Route::livewire('/{tenant:slug}/contacto', "pages::page")
+Route::livewire('/{tenant:slug}/contacto', "pages::contacto")
   ->where('tenant', $tenantSlugPattern)
   ->name('pages.contacto');
 Route::livewire('/{tenant:slug}/{page:slug}', "pages::page")
