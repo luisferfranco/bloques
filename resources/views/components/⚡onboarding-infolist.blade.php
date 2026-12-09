@@ -59,7 +59,7 @@ new class extends Component implements HasSchemas
           ->label('Ubicación'),
         TextEntry::make('location')
           ->hiddenLabel()
-          ->state(fn ($record) => filled($record->lat) && filled($record->lng) ? 'Configurado' : 'Pendiente')
+          ->state(fn ($record) => filled($record->lat) && filled($record->lon) ? 'Configurado' : 'Pendiente')
           ->badge()
           ->color(fn ($state) => $state === 'Configurado' ? 'success' : 'danger'),
         Placeholder::make('publicado_text')
