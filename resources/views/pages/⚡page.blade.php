@@ -77,7 +77,7 @@ new class extends Component
     $defaultPreset = config('theme-fonts.default', 'inter');
     $presetId = $this->tenant->meta['typography']['preset'] ?? $defaultPreset;
 
-    // logger()->info('Preset ID: ' . $presetId);
+    logger()->info('Preset ID: ' . $presetId);
 
     $preset = config("theme-fonts.presets.{$presetId}")
       ?? config("theme-fonts.presets.{$defaultPreset}");
@@ -115,6 +115,7 @@ new class extends Component
         $category === 'mono' ? 'monospace' : 'sans-serif',
       );
     }
+    logger()->info('Theme Tokens: ' . json_encode($this->themeTokens));
 
     $queries = [];
 
@@ -183,8 +184,11 @@ new class extends Component
 @assets
   <style>
     :root {
+      @php
+        logger()->info('Theme Tokens:', $themeTokens);
+      @endphp
       @foreach ($themeTokens as $key => $value)
-        --{{ $key }}: {{ $value }};
+        --{{ $key }}: {!! $value !!};
       @endforeach
     }
   </style>
