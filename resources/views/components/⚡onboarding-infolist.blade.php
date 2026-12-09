@@ -75,6 +75,11 @@ new class extends Component implements HasSchemas
             ->label('Configurar')
             ->icon('lucide-cog')
             ->url(fn() => url(Config::getUrl()))
+            ->button(),
+          Action::make('viewSite')
+            ->label('Ver sitio')
+            ->icon('lucide-eye')
+            ->url(fn() => url("/{$this->tenant->slug}"))
             ->button()
         ])
       ]);

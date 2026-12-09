@@ -3,6 +3,7 @@
 namespace App\Filament\Dashboard\Pages;
 
 use App\Models\ThemeVersion;
+use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
@@ -10,6 +11,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Pages\Tenancy\EditTenantProfile;
+use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
@@ -100,4 +102,25 @@ class Config extends EditTenantProfile
           ]),
       ]);
   }
+
+  protected function getSaveFormAction(): Action
+  {
+    return parent::getSaveFormAction()
+      ->label('Guardar Configuración')
+      ->icon('lucide-save');
+  }
+
+  protected function getFormActions(): array
+  {
+    return [
+      ...parent::getFormActions(),
+
+      Action::make('preview')
+        ->label('Previsualizar el sitio')
+        ->icon('lucide-eye')
+        ->url(fn (): string => url("/{$this->tenant->slug}"))
+        ->openUrlInNewTab(),
+    ];
+  }
+
 }
