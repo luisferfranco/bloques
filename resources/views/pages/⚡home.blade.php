@@ -208,7 +208,7 @@ class extends Component
 
     {{-- Mensual/Anual --}}
     <div class="flex justify-center text-md mb-6">
-      <div class="bg-[var(--marketing-surface)] border border-[var(--marketing-border)] p-1 rounded-full flex items-center gap-1">
+      <div class="bg-[var(--marketing-background)] border border-[var(--marketing-border)] p-1 rounded-full flex items-center gap-1">
         <button class="px-4 py-1.5 rounded-full bg-[var(--marketing-surface-highest)] text-white font-label-md text-label-md font-bold shadow-sm transition-all" id="btn-monthly" type="button">
           Mensual
         </button>
@@ -219,61 +219,12 @@ class extends Component
       </div>
     </div>
 
-    <div class="flex flex-col gap-5">
-      <x-marketing.plan
-        pretitle="Plan Gratuito"
-        title="Free Forever!"
-        description="Ideal para talleres que quieren probar nuestra tecnología para tener una presencia online básica."
-        price="0.00"
-        :features="[
-          'Hasta cinco páginas configurables',
-          'Bloques exclusivos para el marketing de taller como referenciales, equipo, listas de precios, etc.',
-          'Integración básica con WhatsApp',
-          'Galería HD de reparaciones (antes y después) y forografías del taller',
-          'Estadísticas de visitas',
-          'Soporte técnico prioritario por Correo Electrónico'
-        ]"
-      />
-      <x-marketing.plan
-        recommended="true"
-        pretitle="Plan Recomendado"
-        title="Rising Star"
-        description="Distínguete de los demás talleres de tu zona."
-        price="300.00"
-        :features="[
-          'Presencia online básica con tu propio enlace talleres.com/tu-taller',
-          'Hasta tres páginas configurables (Inicio, Nosotros y Servicios), además de una página de contacto',
-          'Acceso desde cualquier dispositivo móvil.'
-        ]"
-        >
-        <div class="flex flex-col items-center">
-          <a href="#" class="mt-4 block text-sm px-4 py-2 rounded-lg uppercase bg-gradient-to-r from-[var(--marketing-gradient-start)] to-[var(--marketing-gradient-end)] text-[var(--marketing-foreground)] font-semibold hover:bg-[var(--marketing-accent-hover)] transition">
-            Inicia tu prueba de 14 días
-            <x-lucide-road class="inline-block w-4 h-4 ml-2" />
-          </a>
-          <p class="text-xs mt-4 text-center text-[var(--marketing-muted)]">No necesitas tarjeta de crédito. Ponlo a funcionar en menos de 10 minutos. Sin compromisos de largo plazo. Una vez terminado el periodo de prueba, si no contratas, tu plan se migrará automáticamente al plan gratuito.</p>
-        </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+      <livewire:product-card slug="free" />
+      <livewire:product-card slug="pagebuilder" />
+      <livewire:product-card slug="custom" />
+    </div>
 
-      </x-marketing.plan>
-      <x-marketing.plan
-        pretitle="Hay mucho más"
-        title="Planes y Servicios personalizados"
-        description="Llámanos para hacerte un plan a tu medida, algunos de los servicios adicionales que proveemos son:"
-        price="Llamar"
-        :features="[
-          'Utilizar tu propio dominio tu-taller.com.mx sin marcas de progarage.com.mx., incluye configuración y alertas sobre tu dominio',
-          'Campañas de publicidad en redes sociales.',
-          'Mayor integración con WhatsApp',
-          'Galerías de trabajos anteriores (mucho más almacenamiento).',
-          'Bloques exclusivos para ti',
-        ]"
-        >
-        <a href="#" class="mt-4 block px-4 py-2 rounded-lg uppercase bg-gradient-to-r from-[var(--marketing-gradient-start)] to-[var(--marketing-gradient-end)] text-[var(--marketing-foreground)] font-semibold hover:bg-[var(--marketing-accent-hover)] transition">
-          <x-lucide-phone-call class="inline-block w-4 h-4 ml-2" />
-          Contactanos
-        </a>
-      </x-marketing.plan>
-</div>
   </section>
 
   {{-- Preguntas Frecuentes --}}

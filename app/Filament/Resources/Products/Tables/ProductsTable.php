@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Products\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
@@ -15,8 +14,10 @@ class ProductsTable
   public static function configure(Table $table): Table
   {
     return $table
+      ->reorderable('sort_order')
       ->columns([
         TextColumn::make('slug')
+          ->description(fn ($record) => $record->name)
           ->searchable(),
         TextColumn::make('name')
           ->label('Nombre')
@@ -44,10 +45,6 @@ class ProductsTable
           ->label('Destacado'),
         ToggleColumn::make('is_active')
           ->label('Activo'),
-        TextColumn::make('sort_order')
-          ->label('Orden')
-          ->numeric()
-          ->sortable(),
         TextColumn::make('created_at')
           ->dateTime()
           ->sortable()

@@ -8,12 +8,14 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListProducts extends ListRecords
 {
-    protected static string $resource = ProductResource::class;
+  protected static string $resource = ProductResource::class;
 
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make(),
-        ];
-    }
+  protected function getHeaderActions(): array
+  {
+    return [
+      CreateAction::make()
+        ->label('Nuevo Producto')
+        ->icon('lucide-package-2'),
+    ];
+  }
 }

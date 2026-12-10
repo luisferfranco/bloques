@@ -53,3 +53,57 @@
   --marketing-gradient-start: #ff7d1a;
   --marketing-gradient-end: #fba71f;
 }
+
+.markdown {
+  color: var(--marketing-muted);
+  line-height: 1.7;
+}
+
+/* Listas */
+.markdown ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 1rem 0;
+}
+
+.markdown ul li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Checkmark naranja dentro de un círculo */
+.markdown ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 1.25rem;
+  height: 1.25rem;
+
+  border: 1.5px solid var(--marketing-accent);
+  border-radius: 50%;
+
+  color: var(--marketing-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Separadores */
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--marketing-border);
+  margin: 0.5rem 0;
+}
+
+.markdown strong,
+.markdown b {
+  color: var(--marketing-foreground);
+  font-weight: 700;
+}

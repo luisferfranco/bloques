@@ -21,38 +21,36 @@ class ProductForm
         TextInput::make('slug')
           ->label('Slug')
           ->required(),
+        TextInput::make('pretitle')
+          ->label('Pre-título'),
         MarkdownEditor::make('description')
           ->label('Descripción')
           ->columnSpanFull(),
+        Select::make('billing_type')
+          ->label('Tipo de facturación')
+          ->live()
+          ->options([
+            null            => 'Free',
+            'subscription'  => 'Subscripción',
+            'one_time'      => 'Pago único',
+          ]),
+        TextInput::make('trial_days')
+          ->numeric()
+          ->label('Días de prueba')
+          ->default(14),
         Grid::make()
           ->columns(3)
           ->schema([
-            TextInput::make('trial_days')
-              ->numeric()
-              ->label('Días de prueba')
-              ->default(14),
-            Select::make('billing_type')
-              ->label('Tipo de facturación')
-              ->live()
-              ->options([
-                null        => 'Free',
-                'monthly'   => 'Mensual',
-                'yearly'    => 'Anual',
-                'one_time'  => 'Pago único',
-              ]),
           TextInput::make('monthly_price')
             ->label('Precio mensual')
-            ->visible(fn ($get) => $get('billing_type') === 'monthly')
             ->numeric()
             ->prefix('$'),
           TextInput::make('yearly_price')
             ->label('Precio anual')
-            ->visible(fn ($get) => $get('billing_type') === 'yearly')
             ->numeric()
             ->prefix('$'),
           TextInput::make('one_time_price')
             ->label('Precio único')
-            ->visible(fn ($get) => $get('billing_type') === 'one_time')
             ->numeric()
             ->prefix('$'),
           ])
@@ -69,6 +67,10 @@ class ProductForm
               ->required(),
           ])
           ->columnSpanFull(),
+        TextInput::make('button_text')
+          ->label('Texto del botón'),
+        TextInput::make('button_url')
+          ->label('URL del botón'),
       ]);
   }
 }
