@@ -38,7 +38,8 @@
       "03h9fmstk6fwhnj9ermw293ph",
       "03h9fv6nnr2sedxubufx6lqht",
       "03hak6tlck5eyw4cc5zkdme01",
-      "03hak7gyh73oafw61je9fvytp"
+      "03hak7gyh73oafw61je9fvytp",
+      "03he5g9asdzr9tao3gu8zqd5m"
     ],
     "relationshipIds": [
       "03h82wwywmpxa89hjbxmku4kr",
@@ -250,6 +251,28 @@
         "ui": {
           "x": 281,
           "y": 1295
+        }
+      },
+      "03he5g9asdzr9tao3gu8zqd5m": {
+        "id": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "products",
+        "columnIds": [
+          "03he5ga8lvhuzpg82atw3igzd",
+          "03he5gbc37hhjkcyphah4wqnz",
+          "03he5gcc69h0fcco2sf3iwjat",
+          "03he5gdh57tsbw6g1daqgl3ml",
+          "03he5geumuvuxc6t4457o7ayg",
+          "03he5gimrxna5queurko9ffxs",
+          "03he5gkpdowwp55gjrboc2nvz",
+          "03he5glysagzfud48e7j5c7nh",
+          "03he5gn9s0bnabviwgcjtm3cg",
+          "03he5goo7oh8808x8ktao0z7u",
+          "03he5grh8mvl6v3etds0lwgu3",
+          "03he5gteup0gk3646kguwuk27"
+        ],
+        "ui": {
+          "x": 1126,
+          "y": 813
         }
       }
     },
@@ -777,6 +800,96 @@
         "tableId": "03hak7gyh73oafw61je9fvytp",
         "name": "block_id",
         "dataType": "INT",
+        "options": 8
+      },
+      "03he5ga8lvhuzpg82atw3igzd": {
+        "id": "03he5ga8lvhuzpg82atw3igzd",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "id",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03he5gbc37hhjkcyphah4wqnz": {
+        "id": "03he5gbc37hhjkcyphah4wqnz",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "slug",
+        "dataType": "VARCHAR",
+        "options": 8
+      },
+      "03he5gcc69h0fcco2sf3iwjat": {
+        "id": "03he5gcc69h0fcco2sf3iwjat",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "name",
+        "dataType": "VARCHAR",
+        "options": 8
+      },
+      "03he5gdh57tsbw6g1daqgl3ml": {
+        "id": "03he5gdh57tsbw6g1daqgl3ml",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "description",
+        "dataType": "VARCHAR",
+        "options": 8
+      },
+      "03he5geumuvuxc6t4457o7ayg": {
+        "id": "03he5geumuvuxc6t4457o7ayg",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "billing_type",
+        "comment": "subscription | one_time",
+        "dataType": "ENUM",
+        "default": "one_time",
+        "options": 0
+      },
+      "03he5gimrxna5queurko9ffxs": {
+        "id": "03he5gimrxna5queurko9ffxs",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "monthly_price",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03he5gkpdowwp55gjrboc2nvz": {
+        "id": "03he5gkpdowwp55gjrboc2nvz",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "yearly_price",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03he5glysagzfud48e7j5c7nh": {
+        "id": "03he5glysagzfud48e7j5c7nh",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "one_time_price",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03he5gn9s0bnabviwgcjtm3cg": {
+        "id": "03he5gn9s0bnabviwgcjtm3cg",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "trial_days",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03he5goo7oh8808x8ktao0z7u": {
+        "id": "03he5goo7oh8808x8ktao0z7u",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "is_featured",
+        "comment": "destacar en la vista",
+        "dataType": "BOOL",
+        "default": "false",
+        "options": 8
+      },
+      "03he5grh8mvl6v3etds0lwgu3": {
+        "id": "03he5grh8mvl6v3etds0lwgu3",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "is_active",
+        "dataType": "BOOL",
+        "default": "true",
+        "options": 8
+      },
+      "03he5gteup0gk3646kguwuk27": {
+        "id": "03he5gteup0gk3646kguwuk27",
+        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
+        "name": "sort_order",
+        "dataType": "INT",
+        "default": "1",
         "options": 8
       }
     },
