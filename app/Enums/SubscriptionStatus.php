@@ -13,7 +13,7 @@ enum SubscriptionStatus: string implements HasLabel, HasColor
   case Canceled = 'canceled';
   case Expired  = 'expired';
 
-  public function hasLabel(): string {
+  public function getLabel(): string {
     return match($this) {
       self::Trialing => 'Trialing',
       self::Active   => 'Active',
@@ -23,7 +23,7 @@ enum SubscriptionStatus: string implements HasLabel, HasColor
     };
   }
 
-  public function hasColor(): string {
+  public function getColor(): string {
     return match($this) {
       self::Trialing => 'primary',
       self::Active   => 'success',

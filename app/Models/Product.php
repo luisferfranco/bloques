@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Guarded([])]
 class Product extends Model
@@ -18,5 +19,9 @@ class Product extends Model
       'yearly_price'    => 'decimal:2',
       'one_time_price'  => 'decimal:2',
     ];
+  }
+
+  public function subscriptions(): HasMany {
+    return $this->hasMany(Subscription::class);
   }
 }

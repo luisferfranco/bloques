@@ -35,7 +35,15 @@ class Tenant extends Model
   public function blocks(): HasMany {
     return $this->hasMany(Block::class);
   }
+  public function subscriptions(): HasMany {
+    return $this->hasMany(Subscription::class);
+  }
 
+  public function hasSubscription(string $slug): bool {
+    return $this->subscriptions()
+      ->where('product_id', Product::where('slug', $slug)->first()->id)
+      ->exists();
+  }
   public function hasCompletedInitialSetup(): bool
   {
     return $this->address !== null

@@ -6,6 +6,7 @@ use App\Enums\Enums\BillingInterval;
 use App\Enums\SubscriptionStatus;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Guarded([])]
 class Subscription extends Model
@@ -22,5 +23,13 @@ class Subscription extends Model
       'canceled_at'           => 'date',
       'ended_at'              => 'date',
     ];
+  }
+
+  public function tenant(): BelongsTo
+   {
+    return $this->belongsTo(Tenant::class);
+  }
+  public function product(): BelongsTo {
+    return $this->belongsTo(Product::class);
   }
 }
