@@ -20,7 +20,6 @@ new class extends Component
       ->get();
     $this->services = $services;
     $this->page     = $page;
-    logger()->info('Services block mounted', ['services' => $services]);
   }
 };
 ?>

@@ -55,6 +55,15 @@ class BlockTypeSeeder extends Seeder
         'is_active' => true,
         'is_premium' => false,
       ],
+      [
+        'name' => 'Equipo',
+        'slug' => 'team',
+        'description' => 'Miembros del Equipo',
+        'component' => 'blocks.team',
+        'configuration_class' => 'Team',
+        'is_active' => true,
+        'is_premium' => true,
+      ],
     ];
 
     foreach ($types as $type) {
