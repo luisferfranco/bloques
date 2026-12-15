@@ -21,10 +21,16 @@ new class extends Component
 
 <div class="relative flex flex-col overflow-hidden rounded-2xl border-2 {{ $offer->is_featured ? 'border-[var(--marketing-gradient-start)]' : 'border-[var(--marketing-border)]' }} px-6 py-10 {{ $offer->is_featured ? 'shadow-[0_8px_35px_rgba(255,107,0,0.16)]' : '' }}">
   {{-- Indicador destacado --}}
-  @if($offer->is_featured)
-    <div class="absolute right-0 top-0 rounded-bl-xl bg-gradient-to-r from-[var(--marketing-gradient-start)] to-[var(--marketing-gradient-end)] px-4 py-2 text-xs font-bold tracking-wide text-white shadow-lg">
-      {{ $offer->badge ?? 'RECOMENDADO' }}
-    </div>
+  @if($offer->badge)
+    @if ($offer->is_featured)
+      <div class="absolute right-0 top-0 rounded-bl-xl bg-gradient-to-r from-[var(--marketing-gradient-start)] to-[var(--marketing-gradient-end)] px-4 py-2 text-xs font-bold tracking-wide text-white shadow-lg">
+        {{ $offer->badge }}
+      </div>
+    @else
+      <div class="absolute right-2 top-2 rounded bg-[var(--marketing-border)] px-2 py-1 text-xs text-[var(--marketing-muted)]">
+        {{ $offer->badge }}
+      </div>
+    @endif
   @endif
 
   @if($offer->pretitle)
@@ -51,10 +57,13 @@ new class extends Component
     {!! Str::of($offer->description)->markdown() !!}
   </div>
 
-  @if ($offer->button_url && $offer->button_text)
+  @if ($offer->cta_text)
     <div class="mt-auto">
-      <a href="{{ $offer->button_url }}" class="mt-4 text-center block text-sm px-4 py-2 rounded-lg uppercase bg-gradient-to-r from-[var(--marketing-gradient-start)] to-[var(--marketing-gradient-end)] text-[var(--marketing-foreground)] font-semibold hover:bg-[var(--marketing-accent-hover)] transition">
-        {{ $offer->button_text }}
+      <a href="{{ $offer->cta_url ?? "#" }}" class="mt-4 text-center block text-sm px-4 py-2 rounded-lg uppercase bg-gradient-to-r from-[var(--marketing-gradient-start)] to-[var(--marketing-gradient-end)] text-[var(--marketing-foreground)] font-semibold hover:bg-[var(--marketing-accent-hover)] transition flex gap-2 items-center justify-center">
+        @if ($offer->cta_icon)
+          <x-dynamic-component :component="$offer->cta_icon" class="w-5 h-5" />
+        @endif
+        {{ $offer->cta_text }}
       </a>
     </div>
   @endif

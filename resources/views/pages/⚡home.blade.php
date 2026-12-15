@@ -207,31 +207,30 @@ class extends Component
 
   {{-- Planes --}}
   <section class="mt-12 p-2">
-    {{-- Header de sección --}}
-    <x-marketing.section-header
-      pretitle="Tarifas transparentes"
-      title="Un plan para cada taller"
-      subtitle="Sin letras pequeñas. Cancela cuando quieras."
-    />
+    <div class="mx-auto max-w-7xl">
+      {{-- Header de sección --}}
+      <x-marketing.section-header
+        pretitle="Tarifas transparentes"
+        title="Un plan para cada taller"
+        subtitle="Sin letras pequeñas. Cancela cuando quieras."
+      />
 
-    {{-- Mensual/Anual --}}
-    <div class="text-lg mb-6 w-full bg-[var(--marketing-background)] border border-[var(--marketing-accent)] rounded-xl p-4 text-center">
-      En todos nuestros planes de suscripción, al pagar anualmente obtienes 12 meses por el precio de 10.
+      {{-- Mensual/Anual --}}
+      <div class="text-lg mb-6 w-full bg-[var(--marketing-background)] border border-[var(--marketing-accent)] rounded-xl p-4 text-center">
+        En todos nuestros planes de suscripción, al pagar anualmente obtienes 12 meses por el precio de 10.
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+        @foreach ($offers as $offer)
+          <livewire:offer-card slug="{{ $offer->slug }}" />
+        @endforeach
+      </div>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
-      @foreach ($offers as $offer)
-        <livewire:offer-card slug="{{ $offer->slug }}" />
-      @endforeach
-    </div>
-
   </section>
 
   {{-- Preguntas Frecuentes --}}
   <section class="mt-12 border-y border-[var(--marketing-border)] bg-[var(--marketing-surface)] px-4 py-16 sm:px-6 lg:px-8">
-
-    <div class="mx-auto max-w-3xl">
-
+    <div class="mx-auto max-w-7xl">
       {{-- Encabezado --}}
       <x-marketing.section-header
         pretitle="Dudas Frecuentes"
@@ -333,7 +332,6 @@ class extends Component
           <x-dynamic-component component="lucide-arrow-up-right" class="h-4 w-4" />
         </a>
       </div>
-
     </div>
   </section>
 
