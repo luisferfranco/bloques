@@ -303,16 +303,18 @@
         "name": "offers",
         "columnIds": [
           "03hf0xzecvc8m7k9u3ovpinlr",
+          "03hf9g98qfq68rjlihk2qq7vy",
+          "03hf16fzu5oxy5bo060avw0v0",
           "03hf0z5gtnqm0qjvo8v9qkc4s",
           "03hf0z6ll63mmg2a3tululb3m",
-          "03hf16fzu5oxy5bo060avw0v0",
-          "03hf16horlqlihxe6nxx34k65",
-          "03hf16j6dygmrnlu8ohdin2c0",
-          "03hf2kmp5cuc3qmkyunbk1yvf",
           "03hf3awl8dy4onjclt4ya3irw",
           "03hf3b032tpx7vklwkflux6fx",
           "03hf3b25xzuurcvqw348imzu9",
           "03hf3b31s34pqr2ku2i3u16gm",
+          "03hf16horlqlihxe6nxx34k65",
+          "03hf16j6dygmrnlu8ohdin2c0",
+          "03hf9fj601aku4sghkkhhv7l2",
+          "03hf9fg8qvk8nw4s209atto49",
           "03hf3b4xriewzq2pxgb1ttd6q",
           "03hf3b7d2sgxp6j0y57wfo27d"
         ],
@@ -1033,13 +1035,6 @@
         "dataType": "VARCHAR",
         "options": 0
       },
-      "03hf2kmp5cuc3qmkyunbk1yvf": {
-        "id": "03hf2kmp5cuc3qmkyunbk1yvf",
-        "tableId": "03hf0xycavj8a7is62npryjnm",
-        "name": "sort_order",
-        "dataType": "INT",
-        "options": 0
-      },
       "03hf3awl8dy4onjclt4ya3irw": {
         "id": "03hf3awl8dy4onjclt4ya3irw",
         "tableId": "03hf0xycavj8a7is62npryjnm",
@@ -1085,6 +1080,28 @@
         "name": "is_active",
         "dataType": "bool",
         "default": "true",
+        "options": 0
+      },
+      "03hf9fg8qvk8nw4s209atto49": {
+        "id": "03hf9fg8qvk8nw4s209atto49",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "sort_order",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "03hf9fj601aku4sghkkhhv7l2": {
+        "id": "03hf9fj601aku4sghkkhhv7l2",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "badge",
+        "dataType": "VARCHAR",
+        "options": 0
+      },
+      "03hf9g98qfq68rjlihk2qq7vy": {
+        "id": "03hf9g98qfq68rjlihk2qq7vy",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "slug",
+        "dataType": "VARCHAR",
         "options": 0
       },
       "03hf0zhqmkijfirhq88c0ors0": {

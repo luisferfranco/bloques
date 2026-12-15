@@ -2,12 +2,20 @@
 
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use App\Models\Offer;
 
 new
 #[Layout('layouts.marketing')]
 class extends Component
 {
-    //
+  public $offers;
+
+  public function mount()
+  {
+    $this->offers = Offer::where('is_active', true)
+      ->orderBy('sort_order')
+      ->get();
+  }
 };
 ?>
 
@@ -207,22 +215,14 @@ class extends Component
     />
 
     {{-- Mensual/Anual --}}
-    <div class="flex justify-center text-md mb-6">
-      <div class="bg-[var(--marketing-background)] border border-[var(--marketing-border)] p-1 rounded-full flex items-center gap-1">
-        <button class="px-4 py-1.5 rounded-full bg-[var(--marketing-surface-highest)] text-white font-label-md text-label-md font-bold shadow-sm transition-all" id="btn-monthly" type="button">
-          Mensual
-        </button>
-        <button class="px-4 py-1.5 rounded-full text-[var(--marketing-muted)] transition-all flex items-center gap-1" id="btn-annual" type="button">
-          <span>Anual</span>
-          <span class="bg-[var(--marketing-accent)] text-white text-xs px-1.5 py-0.5 rounded-full font-bold shadow-sm">-20%</span>
-        </button>
-      </div>
+    <div class="text-lg mb-6 w-full bg-[var(--marketing-background)] border border-[var(--marketing-accent)] rounded-xl p-4 text-center">
+      En todos nuestros planes de suscripción, al pagar anualmente obtienes 12 meses por el precio de 10.
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
-      <livewire:product-card slug="free" />
-      <livewire:product-card slug="pagebuilder" />
-      <livewire:product-card slug="custom" />
+      @foreach ($offers as $offer)
+        <livewire:offer-card slug="{{ $offer->slug }}" />
+      @endforeach
     </div>
 
   </section>
