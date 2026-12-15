@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Offers;
 use App\Filament\Resources\Offers\Pages\CreateOffer;
 use App\Filament\Resources\Offers\Pages\EditOffer;
 use App\Filament\Resources\Offers\Pages\ListOffers;
+use App\Filament\Resources\Offers\RelationManagers\ProductsRelationManager;
 use App\Filament\Resources\Offers\Schemas\OfferForm;
 use App\Filament\Resources\Offers\Tables\OffersTable;
 use App\Models\Offer;
@@ -38,7 +39,7 @@ class OfferResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ProductsRelationManager::class,
         ];
     }
 
