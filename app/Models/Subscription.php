@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\Enums\BillingInterval;
+use App\Models\Offer;
+use App\Models\Tenant;
 use App\Enums\SubscriptionStatus;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Model;
@@ -29,7 +31,7 @@ class Subscription extends Model
    {
     return $this->belongsTo(Tenant::class);
   }
-  public function product(): BelongsTo {
-    return $this->belongsTo(Product::class);
+  public function offer(): BelongsTo {
+    return $this->belongsTo(Offer::class);
   }
 }

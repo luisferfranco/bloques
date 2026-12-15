@@ -40,7 +40,9 @@
       "03hak6tlck5eyw4cc5zkdme01",
       "03hak7gyh73oafw61je9fvytp",
       "03he5g9asdzr9tao3gu8zqd5m",
-      "03he7l491ja8jj9h3vw1ehezr"
+      "03he7l491ja8jj9h3vw1ehezr",
+      "03hf0xycavj8a7is62npryjnm",
+      "03hf0zceas9hus1s50n60w9u1"
     ],
     "relationshipIds": [
       "03h82wwywmpxa89hjbxmku4kr",
@@ -55,7 +57,9 @@
       "03hak7y3l9w3bxo3ufj1fk092",
       "03hb6lg93edkia1xi4701ip9s",
       "03he7lnjl576bxy53efkwkehk",
-      "03he7lob0yc818u2ow60bvryt"
+      "03hf0zhqmkijfirhq8azvra7n",
+      "03hf0zivfli439bqksmk8k9na",
+      "03hf0zp6ony3x8oo1siijmjc8"
     ],
     "tableGroupIds": [
       "03hao2c5o5jd4pqi38v8yppm3",
@@ -264,18 +268,11 @@
           "03he5gbc37hhjkcyphah4wqnz",
           "03he5gcc69h0fcco2sf3iwjat",
           "03he5gdh57tsbw6g1daqgl3ml",
-          "03he5geumuvuxc6t4457o7ayg",
-          "03he5gimrxna5queurko9ffxs",
-          "03he5gkpdowwp55gjrboc2nvz",
-          "03he5glysagzfud48e7j5c7nh",
-          "03he5gn9s0bnabviwgcjtm3cg",
-          "03he5goo7oh8808x8ktao0z7u",
-          "03he5grh8mvl6v3etds0lwgu3",
-          "03he5gteup0gk3646kguwuk27"
+          "03he5gn9s0bnabviwgcjtm3cg"
         ],
         "ui": {
-          "x": 1066,
-          "y": 827
+          "x": 1211,
+          "y": 1082
         }
       },
       "03he7l491ja8jj9h3vw1ehezr": {
@@ -284,7 +281,7 @@
         "columnIds": [
           "03he7l5hfj48qdh3rbbrg5u32",
           "03he7lnjkonb3l3tkx5pkjxt5",
-          "03he7lob0srk1tvwn3yur36xg",
+          "03hf0zp6ony3x8oo1sg31u51o",
           "03he7l6869zc6kq1plqbowfcs",
           "03he7l9ms206za6ngjqmriwy9",
           "03he7lbo30vgaopd4mia0qtld",
@@ -299,6 +296,43 @@
         "ui": {
           "x": 1642,
           "y": 625
+        }
+      },
+      "03hf0xycavj8a7is62npryjnm": {
+        "id": "03hf0xycavj8a7is62npryjnm",
+        "name": "offers",
+        "columnIds": [
+          "03hf0xzecvc8m7k9u3ovpinlr",
+          "03hf0z5gtnqm0qjvo8v9qkc4s",
+          "03hf0z6ll63mmg2a3tululb3m",
+          "03hf16fzu5oxy5bo060avw0v0",
+          "03hf16horlqlihxe6nxx34k65",
+          "03hf16j6dygmrnlu8ohdin2c0",
+          "03hf2kmp5cuc3qmkyunbk1yvf",
+          "03hf3awl8dy4onjclt4ya3irw",
+          "03hf3b032tpx7vklwkflux6fx",
+          "03hf3b25xzuurcvqw348imzu9",
+          "03hf3b31s34pqr2ku2i3u16gm",
+          "03hf3b4xriewzq2pxgb1ttd6q",
+          "03hf3b7d2sgxp6j0y57wfo27d"
+        ],
+        "ui": {
+          "x": 1755,
+          "y": 1084
+        }
+      },
+      "03hf0zceas9hus1s50n60w9u1": {
+        "id": "03hf0zceas9hus1s50n60w9u1",
+        "name": "products_offers",
+        "comment": "Sirve para indicar los productos que contempla una oferta",
+        "columnIds": [
+          "03hf0zkwdyns43m6p0n3bgvau",
+          "03hf0zhqmkijfirhq88c0ors0",
+          "03hf0zivfli439bqksjqjywro"
+        ],
+        "ui": {
+          "x": 1245,
+          "y": 1396
         }
       }
     },
@@ -856,67 +890,12 @@
         "dataType": "VARCHAR",
         "options": 8
       },
-      "03he5geumuvuxc6t4457o7ayg": {
-        "id": "03he5geumuvuxc6t4457o7ayg",
-        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
-        "name": "billing_type",
-        "comment": "subscription | one_time",
-        "dataType": "ENUM",
-        "default": "one_time",
-        "options": 0
-      },
-      "03he5gimrxna5queurko9ffxs": {
-        "id": "03he5gimrxna5queurko9ffxs",
-        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
-        "name": "monthly_price",
-        "dataType": "INT",
-        "options": 0
-      },
-      "03he5gkpdowwp55gjrboc2nvz": {
-        "id": "03he5gkpdowwp55gjrboc2nvz",
-        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
-        "name": "yearly_price",
-        "dataType": "INT",
-        "options": 0
-      },
-      "03he5glysagzfud48e7j5c7nh": {
-        "id": "03he5glysagzfud48e7j5c7nh",
-        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
-        "name": "one_time_price",
-        "dataType": "INT",
-        "options": 0
-      },
       "03he5gn9s0bnabviwgcjtm3cg": {
         "id": "03he5gn9s0bnabviwgcjtm3cg",
         "tableId": "03he5g9asdzr9tao3gu8zqd5m",
         "name": "trial_days",
         "dataType": "INT",
         "options": 0
-      },
-      "03he5goo7oh8808x8ktao0z7u": {
-        "id": "03he5goo7oh8808x8ktao0z7u",
-        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
-        "name": "is_featured",
-        "comment": "destacar en la vista",
-        "dataType": "BOOL",
-        "default": "false",
-        "options": 8
-      },
-      "03he5grh8mvl6v3etds0lwgu3": {
-        "id": "03he5grh8mvl6v3etds0lwgu3",
-        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
-        "name": "is_active",
-        "dataType": "BOOL",
-        "default": "true",
-        "options": 8
-      },
-      "03he5gteup0gk3646kguwuk27": {
-        "id": "03he5gteup0gk3646kguwuk27",
-        "tableId": "03he5g9asdzr9tao3gu8zqd5m",
-        "name": "sort_order",
-        "dataType": "INT",
-        "default": "1",
-        "options": 8
       },
       "03he7l5hfj48qdh3rbbrg5u32": {
         "id": "03he7l5hfj48qdh3rbbrg5u32",
@@ -1005,12 +984,128 @@
         "dataType": "INT",
         "options": 8
       },
-      "03he7lob0srk1tvwn3yur36xg": {
-        "id": "03he7lob0srk1tvwn3yur36xg",
+      "03hf0zp6ony3x8oo1sg31u51o": {
+        "id": "03hf0zp6ony3x8oo1sg31u51o",
         "tableId": "03he7l491ja8jj9h3vw1ehezr",
+        "name": "offer_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hf0xzecvc8m7k9u3ovpinlr": {
+        "id": "03hf0xzecvc8m7k9u3ovpinlr",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "id",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hf0z5gtnqm0qjvo8v9qkc4s": {
+        "id": "03hf0z5gtnqm0qjvo8v9qkc4s",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "name",
+        "dataType": "VARCHAR",
+        "options": 8
+      },
+      "03hf0z6ll63mmg2a3tululb3m": {
+        "id": "03hf0z6ll63mmg2a3tululb3m",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "description",
+        "dataType": "TEXT",
+        "options": 0
+      },
+      "03hf16fzu5oxy5bo060avw0v0": {
+        "id": "03hf16fzu5oxy5bo060avw0v0",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "pretitle",
+        "dataType": "VARCHAR",
+        "options": 0
+      },
+      "03hf16horlqlihxe6nxx34k65": {
+        "id": "03hf16horlqlihxe6nxx34k65",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "button_text",
+        "dataType": "VARCHAR",
+        "options": 0
+      },
+      "03hf16j6dygmrnlu8ohdin2c0": {
+        "id": "03hf16j6dygmrnlu8ohdin2c0",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "button_url",
+        "dataType": "VARCHAR",
+        "options": 0
+      },
+      "03hf2kmp5cuc3qmkyunbk1yvf": {
+        "id": "03hf2kmp5cuc3qmkyunbk1yvf",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "sort_order",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03hf3awl8dy4onjclt4ya3irw": {
+        "id": "03hf3awl8dy4onjclt4ya3irw",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "billing_type",
+        "comment": "subscription | one_time",
+        "dataType": "ENUM",
+        "default": "one_time",
+        "options": 8
+      },
+      "03hf3b032tpx7vklwkflux6fx": {
+        "id": "03hf3b032tpx7vklwkflux6fx",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "monthly_price",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03hf3b25xzuurcvqw348imzu9": {
+        "id": "03hf3b25xzuurcvqw348imzu9",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "yearly_price",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03hf3b31s34pqr2ku2i3u16gm": {
+        "id": "03hf3b31s34pqr2ku2i3u16gm",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "one_time_price",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03hf3b4xriewzq2pxgb1ttd6q": {
+        "id": "03hf3b4xriewzq2pxgb1ttd6q",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "is_featured",
+        "comment": "destacar en la vista",
+        "dataType": "bool",
+        "default": "false",
+        "options": 0
+      },
+      "03hf3b7d2sgxp6j0y57wfo27d": {
+        "id": "03hf3b7d2sgxp6j0y57wfo27d",
+        "tableId": "03hf0xycavj8a7is62npryjnm",
+        "name": "is_active",
+        "dataType": "bool",
+        "default": "true",
+        "options": 0
+      },
+      "03hf0zhqmkijfirhq88c0ors0": {
+        "id": "03hf0zhqmkijfirhq88c0ors0",
+        "tableId": "03hf0zceas9hus1s50n60w9u1",
         "name": "product_id",
         "dataType": "INT",
         "options": 8
+      },
+      "03hf0zivfli439bqksjqjywro": {
+        "id": "03hf0zivfli439bqksjqjywro",
+        "tableId": "03hf0zceas9hus1s50n60w9u1",
+        "name": "offer_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hf0zkwdyns43m6p0n3bgvau": {
+        "id": "03hf0zkwdyns43m6p0n3bgvau",
+        "tableId": "03hf0zceas9hus1s50n60w9u1",
+        "name": "id",
+        "options": 0
       }
     },
     "relationshipEntities": {
@@ -1230,8 +1325,8 @@
           ]
         }
       },
-      "03he7lob0yc818u2ow60bvryt": {
-        "id": "03he7lob0yc818u2ow60bvryt",
+      "03hf0zhqmkijfirhq8azvra7n": {
+        "id": "03hf0zhqmkijfirhq8azvra7n",
         "relationshipType": 16,
         "onDelete": 1,
         "onUpdate": 1,
@@ -1242,9 +1337,45 @@
           ]
         },
         "end": {
+          "tableId": "03hf0zceas9hus1s50n60w9u1",
+          "columnIds": [
+            "03hf0zhqmkijfirhq88c0ors0"
+          ]
+        }
+      },
+      "03hf0zivfli439bqksmk8k9na": {
+        "id": "03hf0zivfli439bqksmk8k9na",
+        "relationshipType": 16,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hf0xycavj8a7is62npryjnm",
+          "columnIds": [
+            "03hf0xzecvc8m7k9u3ovpinlr"
+          ]
+        },
+        "end": {
+          "tableId": "03hf0zceas9hus1s50n60w9u1",
+          "columnIds": [
+            "03hf0zivfli439bqksjqjywro"
+          ]
+        }
+      },
+      "03hf0zp6ony3x8oo1siijmjc8": {
+        "id": "03hf0zp6ony3x8oo1siijmjc8",
+        "relationshipType": 16,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hf0xycavj8a7is62npryjnm",
+          "columnIds": [
+            "03hf0xzecvc8m7k9u3ovpinlr"
+          ]
+        },
+        "end": {
           "tableId": "03he7l491ja8jj9h3vw1ehezr",
           "columnIds": [
-            "03he7lob0srk1tvwn3yur36xg"
+            "03hf0zp6ony3x8oo1sg31u51o"
           ]
         }
       }

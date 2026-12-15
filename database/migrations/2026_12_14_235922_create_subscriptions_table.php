@@ -5,6 +5,7 @@ use App\Models\Tenant;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use App\Models\Offer;
 
 return new class extends Migration
 {
@@ -19,7 +20,7 @@ return new class extends Migration
       $table->foreignIdFor(Tenant::class)
         ->constrained()
         ->cascadeOnDelete();
-      $table->foreignIdFor(Product::class)
+      $table->foreignIdFor(Offer::class)
         ->constrained()
         ->cascadeOnDelete();
       $table->enum('status', ['trialing', 'active', 'past_due', 'canceled', 'expired']);

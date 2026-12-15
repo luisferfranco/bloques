@@ -52,4 +52,8 @@ class Tenant extends Model
       && $this->phone     !== null
       && $this->whatsapp  !== null;
   }
+  public function hasActiveSuscription(): bool {
+    return $this->subscriptions()->where('status', SubscriptionStatus::Active)->exists()
+      || $this->subscriptions()->where('status', SubscriptionStatus::Trialing)->exists();
+  }
 }
