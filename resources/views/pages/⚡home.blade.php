@@ -12,7 +12,9 @@ class extends Component
 
   public function mount()
   {
-    $this->offers = Offer::where('is_active', true)
+    $this->offers = Offer::query()
+      ->where('is_active', true)
+      ->where('show_on_homepage', true)
       ->orderBy('sort_order')
       ->get();
   }

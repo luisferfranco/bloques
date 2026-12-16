@@ -29,6 +29,7 @@ return new class extends Migration
             $table->integer('sort_order')->default(0);
             $table->boolean('is_featured')->default(false);
             $table->boolean('is_active')->default(true);
+            $table->boolean('show_on_homepage')->default(true);
 
             $table->timestamps();
         });

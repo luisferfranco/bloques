@@ -36,6 +36,8 @@ class OffersTable
                     ->label('Activo'),
                 ToggleColumn::make('is_featured')
                     ->label('Destacado'),
+                ToggleColumn::make('show_on_homepage')
+                    ->label('Mostrar'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

@@ -19,7 +19,7 @@ new class extends Component
 };
 ?>
 
-<div class="relative flex flex-col overflow-hidden rounded-2xl border-2 {{ $offer->is_featured ? 'border-[var(--marketing-gradient-start)]' : 'border-[var(--marketing-border)]' }} px-6 py-10 {{ $offer->is_featured ? 'shadow-[0_8px_35px_rgba(255,107,0,0.16)]' : '' }}">
+<div class="relative flex flex-col overflow-hidden rounded-2xl border-2 {{ $offer->is_featured ? 'border-[var(--marketing-gradient-start)] bg-[var(--marketing-surface)]' : 'border-[var(--marketing-border)] bg-[var(--marketing-highest)]' }} px-6 py-10 {{ $offer->is_featured ? 'shadow-[0_8px_35px_rgba(255,107,0,0.16)]' : '' }}">
   {{-- Indicador destacado --}}
   @if($offer->badge)
     @if ($offer->is_featured)
