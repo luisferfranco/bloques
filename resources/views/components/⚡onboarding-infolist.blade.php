@@ -100,21 +100,22 @@ new class extends Component implements HasSchemas, HasActions
             ]);
           })
           ->button(),
+
+        Placeholder::make('crm_trial')
+          ->label('Prueba de CRM de 14 días'),
         Placeholder::make('pagebuilder_trial_status')
           ->label(function ($record): string {
             $subscription = $record->subscriptions()
               ->where('product_id', Product::where('slug', 'pagebuilder')->first()->id)
               ->first();
 
-            if ($subscription->trial_ends_at < now()) {
+            if ($subscription?->trial_ends_at < now()) {
               return 'Prueba finalizada';
             } else {
-              return 'Días restantes: ' . round(-$subscription->trial_ends_at->diffInDays(now())+1);
+              return 'Días restantes: ' . round(-$subscription?->trial_ends_at->diffInDays(now())+1);
             }
           }),
 
-        Placeholder::make('crm_trial')
-          ->label('Prueba de CRM de 14 días'),
         Action::make('startCrmTrial')
           ->label('Iniciar prueba de 14 días')
           ->icon('lucide-gift')
