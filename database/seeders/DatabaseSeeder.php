@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
 
             BlockTypeSeeder::class,
             RoleSeeder::class,
+            CrmSeeder::class,
 
             ProductSeeder::class,
             OfferSeeder::class,

@@ -2,20 +2,30 @@
 
 namespace App\Models;
 
+use Database\Factories\CustomerFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Guarded([])]
 class Customer extends Model
 {
+    /** @use HasFactory<CustomerFactory> */
+    use HasFactory;
+
     use SoftDeletes;
 
-    public function casts(): array
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
     {
         return [
             'address' => 'array',
+            'birth_date' => 'date',
             'marketing_consent_at' => 'datetime',
             'is_active' => 'boolean',
         ];
@@ -31,8 +41,20 @@ class Customer extends Model
         return $this->hasMany(CustomerContact::class);
     }
 
-    public function notes(): HasMany
+    public function interactionNotes(): HasMany
     {
-        return $this->hasMany(CustomerNotes::class);
+        return $this->hasMany(CustomerNotes::class)->latest();
+    }
+
+    public function isCompany(): bool
+    {
+        return $this->type === 'company';
+    }
+
+    public function getDisplayNameAttribute(): string
+    {
+        return $this->isCompany()
+            ? ($this->trade_name ?: $this->company_name ?: $this->name ?: 'Cliente')
+            : ($this->name ?: $this->company_name ?: 'Cliente');
     }
 }

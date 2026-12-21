@@ -20,4 +20,27 @@ class EditCustomer extends EditRecord
             RestoreAction::make(),
         ];
     }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        $isCompany = filled($data['company_name'] ?? null)
+            || filled($data['trade_name'] ?? null)
+            || filled($data['preferred_contact'] ?? null);
+
+        $data['type'] = $isCompany ? 'company' : 'individual';
+
+        if (! $isCompany) {
+            $data['company_name'] = null;
+            $data['trade_name'] = null;
+            $data['preferred_contact'] = null;
+        } else {
+            $data['birth_date'] = null;
+        }
+
+        return $data;
+    }
 }

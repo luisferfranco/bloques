@@ -2,14 +2,22 @@
 
 namespace App\Models;
 
+use Database\Factories\CustomerContactFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Guarded([])]
 class CustomerContact extends Model
 {
-    public function casts(): array
+    /** @use HasFactory<CustomerContactFactory> */
+    use HasFactory;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
     {
         return [
             'is_primary' => 'boolean',
