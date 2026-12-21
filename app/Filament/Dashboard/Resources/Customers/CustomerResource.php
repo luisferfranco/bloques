@@ -5,6 +5,8 @@ namespace App\Filament\Dashboard\Resources\Customers;
 use App\Filament\Dashboard\Resources\Customers\Pages\CreateCustomer;
 use App\Filament\Dashboard\Resources\Customers\Pages\EditCustomer;
 use App\Filament\Dashboard\Resources\Customers\Pages\ListCustomers;
+use App\Filament\Dashboard\Resources\Customers\RelationManagers\ContactsRelationManager;
+use App\Filament\Dashboard\Resources\Customers\RelationManagers\NotesRelationManager;
 use App\Filament\Dashboard\Resources\Customers\Schemas\CustomerForm;
 use App\Filament\Dashboard\Resources\Customers\Tables\CustomersTable;
 use App\Models\Customer;
@@ -32,7 +34,7 @@ class CustomerResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $recordTitleAttribute = 'name';
+    protected static ?string $recordTitleAttribute = 'display_name';
 
     public static function form(Schema $schema): Schema
     {
@@ -47,7 +49,8 @@ class CustomerResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ContactsRelationManager::class,
+            NotesRelationManager::class,
         ];
     }
 
