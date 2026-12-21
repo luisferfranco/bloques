@@ -41,6 +41,11 @@ class Customer extends Model
         return $this->hasMany(CustomerContact::class);
     }
 
+    public function vehicles(): HasMany
+    {
+        return $this->hasMany(Vehicle::class);
+    }
+
     public function interactionNotes(): HasMany
     {
         return $this->hasMany(CustomerNotes::class)->latest();
