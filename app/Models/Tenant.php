@@ -53,6 +53,16 @@ class Tenant extends Model
         return $this->hasMany(Subscription::class);
     }
 
+    public function customers(): HasMany
+    {
+        return $this->hasMany(Customer::class);
+    }
+
+    public function customerNotes(): HasMany
+    {
+        return $this->hasMany(CustomerNotes::class);
+    }
+
     public function hasSubscription(string $slug): bool
     {
         return $this->subscriptions()
