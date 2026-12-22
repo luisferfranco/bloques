@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Database\Factories\CustomerNotesFactory;
+use Database\Factories\CustomerNoteFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,8 +11,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Guarded([])]
 class CustomerNote extends Model
 {
-    /** @use HasFactory<CustomerNotesFactory> */
+    /** @use HasFactory<CustomerNoteFactory> */
     use HasFactory;
+
+    protected $table = 'customer_notes';
 
     /**
      * @return array<string, string>

@@ -60,7 +60,7 @@ class Tenant extends Model
 
     public function customerNotes(): HasMany
     {
-        return $this->hasMany(CustomerNotes::class);
+        return $this->hasMany(CustomerNote::class);
     }
 
     public function vehicles(): HasMany

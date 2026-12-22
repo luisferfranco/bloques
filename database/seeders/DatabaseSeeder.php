@@ -38,6 +38,7 @@ class DatabaseSeeder extends Seeder
             ProductSeeder::class,
             OfferSeeder::class,
             OfferProductSeeder::class,
+            ServiceOrderSeeder::class,
         ]);
 
         $user->assignRole('SUPER_ADMIN');

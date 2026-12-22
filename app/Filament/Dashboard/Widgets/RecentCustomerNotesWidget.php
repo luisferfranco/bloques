@@ -3,7 +3,7 @@
 namespace App\Filament\Dashboard\Widgets;
 
 use App\Filament\Dashboard\Resources\Customers\CustomerResource;
-use App\Models\CustomerNotes;
+use App\Models\CustomerNote;
 use Filament\Facades\Filament;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -21,7 +21,7 @@ class RecentCustomerNotesWidget extends TableWidget
         return $table
             ->heading('Últimas interacciones con clientes')
             ->query(
-                CustomerNotes::query()
+                CustomerNote::query()
                     ->with(['customer', 'user'])
                     ->when($tenantId, fn (Builder $query) => $query->where('tenant_id', $tenantId))
                     ->latest()
@@ -30,8 +30,8 @@ class RecentCustomerNotesWidget extends TableWidget
             ->columns([
                 TextColumn::make('customer.display_name')
                     ->label('Cliente')
-                    ->state(fn (CustomerNotes $record): string => $record->customer->display_name)
-                    ->url(fn (CustomerNotes $record): ?string => $record->customer
+                    ->state(fn (CustomerNote $record): string => $record->customer->display_name)
+                    ->url(fn (CustomerNote $record): ?string => $record->customer
                         ? CustomerResource::getUrl('edit', ['record' => $record->customer])
                         : null)
                     ->limit(30),
@@ -43,6 +43,8 @@ class RecentCustomerNotesWidget extends TableWidget
                         'quote' => 'Cotización',
                         'visit' => 'Visita',
                         'interaction' => 'Interacción',
+                        'note' => 'Nota',
+                        'customer_approval' => 'Aprobación cliente',
                         default => 'Otro',
                     }),
                 TextColumn::make('content')
@@ -51,7 +53,7 @@ class RecentCustomerNotesWidget extends TableWidget
                     ->tooltip(fn (?string $state): ?string => $state),
                 TextColumn::make('user.name')
                     ->label('Registrada por')
-                    ->placeholder('—'),
+                    ->placeholder('-'),
                 TextColumn::make('created_at')
                     ->label('Fecha')
                     ->dateTime('d/m/Y H:i')

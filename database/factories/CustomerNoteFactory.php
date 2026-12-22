@@ -3,14 +3,14 @@
 namespace Database\Factories;
 
 use App\Models\Customer;
-use App\Models\CustomerNotes;
+use App\Models\CustomerNote;
 use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<CustomerNotes>
+ * @extends Factory<CustomerNote>
  */
-class CustomerNotesFactory extends Factory
+class CustomerNoteFactory extends Factory
 {
     /**
      * @return array<string, mixed>
@@ -21,7 +21,8 @@ class CustomerNotesFactory extends Factory
             'tenant_id' => fn (): int => Tenant::query()->firstOrFail()->getKey(),
             'customer_id' => Customer::factory(),
             'user_id' => null,
-            'type' => fake()->randomElement(['call', 'quote', 'visit', 'interaction']),
+            'service_order_id' => null,
+            'type' => fake()->randomElement(['call', 'quote', 'visit', 'interaction', 'note']),
             'content' => fake()->paragraph(),
         ];
     }
@@ -51,6 +52,14 @@ class CustomerNotesFactory extends Factory
     {
         return $this->state(fn (array $attributes): array => [
             'type' => 'interaction',
+        ]);
+    }
+
+    public function forServiceOrder(int $serviceOrderId): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'service_order_id' => $serviceOrderId,
+            'type' => $attributes['type'] ?? 'note',
         ]);
     }
 }

@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Customer;
 use App\Models\CustomerContact;
-use App\Models\CustomerNotes;
+use App\Models\CustomerNote;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Models\Vehicle;
@@ -167,7 +167,7 @@ class CrmSeeder extends Seeder
             }
 
             if ($users->isNotEmpty()) {
-                CustomerNotes::query()->updateOrCreate(
+                CustomerNote::query()->updateOrCreate(
                     [
                         'customer_id' => $customer->id,
                         'tenant_id' => $tenant->id,
@@ -178,7 +178,7 @@ class CrmSeeder extends Seeder
                     ],
                 );
 
-                CustomerNotes::query()->updateOrCreate(
+                CustomerNote::query()->updateOrCreate(
                     [
                         'customer_id' => $customer->id,
                         'tenant_id' => $tenant->id,
@@ -210,7 +210,7 @@ class CrmSeeder extends Seeder
                 }
 
                 if ($customer->interactionNotes()->doesntExist()) {
-                    CustomerNotes::factory()
+                    CustomerNote::factory()
                         ->count(2)
                         ->for($customer)
                         ->for($tenant)

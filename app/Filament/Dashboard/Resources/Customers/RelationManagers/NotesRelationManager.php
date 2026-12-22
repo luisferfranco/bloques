@@ -19,7 +19,7 @@ class NotesRelationManager extends RelationManager
 {
     protected static string $relationship = 'interactionNotes';
 
-    protected static ?string $title = 'Notas de interacción';
+    protected static ?string $title = 'Notas e interacciones';
 
     protected static ?string $modelLabel = 'nota';
 
@@ -32,12 +32,14 @@ class NotesRelationManager extends RelationManager
         return $schema
             ->components([
                 Select::make('type')
-                    ->label('Tipo de interacción')
+                    ->label('Tipo')
                     ->options([
                         'call' => 'Llamada',
                         'quote' => 'Cotización',
                         'visit' => 'Visita',
                         'interaction' => 'Interacción',
+                        'note' => 'Nota',
+                        'customer_approval' => 'Aprobación cliente',
                     ])
                     ->native(false)
                     ->default('interaction')
@@ -64,21 +66,28 @@ class NotesRelationManager extends RelationManager
                         'quote' => 'Cotización',
                         'visit' => 'Visita',
                         'interaction' => 'Interacción',
+                        'note' => 'Nota',
+                        'customer_approval' => 'Aprobación cliente',
                         default => 'Otro',
                     })
                     ->color(fn (?string $state): string => match ($state) {
                         'call' => 'info',
                         'quote' => 'warning',
                         'visit' => 'success',
+                        'customer_approval' => 'primary',
                         default => 'gray',
                     }),
                 TextColumn::make('content')
                     ->label('Nota')
                     ->limit(80)
                     ->tooltip(fn (?string $state): ?string => $state),
+                TextColumn::make('serviceOrder.order_number')
+                    ->label('Orden')
+                    ->placeholder('-')
+                    ->toggleable(),
                 TextColumn::make('user.name')
                     ->label('Registrada por')
-                    ->placeholder('—')
+                    ->placeholder('-')
                     ->toggleable(),
                 TextColumn::make('created_at')
                     ->label('Fecha')
@@ -93,6 +102,8 @@ class NotesRelationManager extends RelationManager
                         'quote' => 'Cotización',
                         'visit' => 'Visita',
                         'interaction' => 'Interacción',
+                        'note' => 'Nota',
+                        'customer_approval' => 'Aprobación cliente',
                     ]),
             ])
             ->headerActions([

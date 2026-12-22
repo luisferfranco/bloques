@@ -65,6 +65,6 @@ class User extends Authenticatable implements FilamentUser, HasTenants
 
     public function customerNotes(): HasMany
     {
-        return $this->hasMany(CustomerNotes::class);
+        return $this->hasMany(CustomerNote::class);
     }
 }

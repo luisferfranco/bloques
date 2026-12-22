@@ -2,7 +2,7 @@
 
 use App\Models\Customer;
 use App\Models\CustomerContact;
-use App\Models\CustomerNotes;
+use App\Models\CustomerNote;
 use App\Models\Tenant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -53,7 +53,7 @@ test('customer notes and contacts are related to the customer and tenant', funct
         ->primary()
         ->create();
 
-    $note = CustomerNotes::factory()
+    $note = CustomerNote::factory()
         ->for($company)
         ->for($tenant, 'tenant')
         ->call()

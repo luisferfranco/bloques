@@ -3,7 +3,7 @@
 namespace App\Filament\Dashboard\Widgets;
 
 use App\Models\Customer;
-use App\Models\CustomerNotes;
+use App\Models\CustomerNote;
 use Filament\Facades\Filament;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -23,7 +23,7 @@ class CustomersOverviewWidget extends StatsOverviewWidget
         $customers = Customer::query()
             ->when($tenantId, fn (Builder $query) => $query->where('tenant_id', $tenantId));
 
-        $notes = CustomerNotes::query()
+        $notes = CustomerNote::query()
             ->when($tenantId, fn (Builder $query) => $query->where('tenant_id', $tenantId));
 
         $active = (clone $customers)->where('is_active', true)->count();

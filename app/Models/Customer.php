@@ -48,7 +48,12 @@ class Customer extends Model
 
     public function interactionNotes(): HasMany
     {
-        return $this->hasMany(CustomerNotes::class)->latest();
+        return $this->hasMany(CustomerNote::class)->latest();
+    }
+
+    public function notes(): HasMany
+    {
+        return $this->hasMany(CustomerNote::class)->latest();
     }
 
     public function serviceOrders(): HasMany

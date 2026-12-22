@@ -9,6 +9,7 @@ use App\Filament\Dashboard\Resources\Customers\Pages\EditCustomerVehicle;
 use App\Filament\Dashboard\Resources\Customers\Pages\ListCustomers;
 use App\Filament\Dashboard\Resources\Customers\RelationManagers\ContactsRelationManager;
 use App\Filament\Dashboard\Resources\Customers\RelationManagers\NotesRelationManager;
+use App\Filament\Dashboard\Resources\Customers\RelationManagers\ServiceOrdersRelationManager;
 use App\Filament\Dashboard\Resources\Customers\RelationManagers\VehiclesRelationManager;
 use App\Filament\Dashboard\Resources\Customers\Schemas\CustomerForm;
 use App\Filament\Dashboard\Resources\Customers\Tables\CustomersTable;
@@ -53,6 +54,7 @@ class CustomerResource extends Resource
     {
         return [
             VehiclesRelationManager::class,
+            ServiceOrdersRelationManager::class,
             ContactsRelationManager::class,
             NotesRelationManager::class,
         ];
