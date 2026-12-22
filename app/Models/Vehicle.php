@@ -38,6 +38,11 @@ class Vehicle extends Model
         return $this->belongsTo(Customer::class);
     }
 
+    public function serviceOrders(): HasMany
+    {
+        return $this->hasMany(ServiceOrder::class);
+    }
+
     public function getDisplayNameAttribute(): string
     {
         $parts = array_filter([

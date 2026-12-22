@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Guarded([])]
-class CustomerNotes extends Model
+class CustomerNote extends Model
 {
     /** @use HasFactory<CustomerNotesFactory> */
     use HasFactory;
@@ -37,5 +37,10 @@ class CustomerNotes extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function serviceOrder(): BelongsTo
+    {
+        return $this->belongsTo(ServiceOrder::class);
     }
 }

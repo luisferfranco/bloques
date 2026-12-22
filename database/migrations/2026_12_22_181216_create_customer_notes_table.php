@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Customer;
+use App\Models\ServiceOrder;
 use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
@@ -27,7 +28,11 @@ return new class extends Migration
                 ->nullable()
                 ->constrained()
                 ->onDelete('cascade');
-            $table->enum('type', ['call', 'quote', 'visit', 'interaction'])
+            $table->foreignIdFor(ServiceOrder::class)
+                ->nullable()
+                ->constrained()
+                ->onDelete('cascade');
+            $table->enum('type', ['call', 'quote', 'visit', 'interaction', 'note', 'customer_approval'])
                 ->default('interaction');
             $table->text('content');
             $table->timestamps();

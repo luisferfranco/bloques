@@ -51,6 +51,11 @@ class Customer extends Model
         return $this->hasMany(CustomerNotes::class)->latest();
     }
 
+    public function serviceOrders(): HasMany
+    {
+        return $this->hasMany(ServiceOrder::class);
+    }
+
     public function isCompany(): bool
     {
         return $this->type === 'company';
