@@ -79,6 +79,13 @@ class CustomersTable
                     ->color('gray')
                     ->sortable()
                     ->toggleable(),
+                TextColumn::make('vehicles_count')
+                    ->label('Vehículos')
+                    ->counts('vehicles')
+                    ->badge()
+                    ->color('gray')
+                    ->sortable()
+                    ->toggleable(),
                 TextColumn::make('marketing_consent_at')
                     ->label('Consentimiento')
                     ->dateTime('d/m/Y')

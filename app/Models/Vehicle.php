@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Database\Factories\VehicleFactory;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,12 +12,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Guarded([])]
 class Vehicle extends Model
 {
-    use HasFactory, SoftDeletes;
+    /** @use HasFactory<VehicleFactory> */
+    use HasFactory;
 
-    public function casts(): array
+    use SoftDeletes;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
     {
         return [
             'is_active' => 'boolean',
+            'year' => 'integer',
         ];
     }
 
@@ -27,5 +36,16 @@ class Vehicle extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function getDisplayNameAttribute(): string
+    {
+        $parts = array_filter([
+            $this->make,
+            $this->model,
+            $this->year ? (string) $this->year : null,
+        ]);
+
+        return implode(' ', $parts) ?: 'Vehículo';
     }
 }

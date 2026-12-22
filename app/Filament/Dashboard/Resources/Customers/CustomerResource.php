@@ -3,10 +3,13 @@
 namespace App\Filament\Dashboard\Resources\Customers;
 
 use App\Filament\Dashboard\Resources\Customers\Pages\CreateCustomer;
+use App\Filament\Dashboard\Resources\Customers\Pages\CreateCustomerVehicle;
 use App\Filament\Dashboard\Resources\Customers\Pages\EditCustomer;
+use App\Filament\Dashboard\Resources\Customers\Pages\EditCustomerVehicle;
 use App\Filament\Dashboard\Resources\Customers\Pages\ListCustomers;
 use App\Filament\Dashboard\Resources\Customers\RelationManagers\ContactsRelationManager;
 use App\Filament\Dashboard\Resources\Customers\RelationManagers\NotesRelationManager;
+use App\Filament\Dashboard\Resources\Customers\RelationManagers\VehiclesRelationManager;
 use App\Filament\Dashboard\Resources\Customers\Schemas\CustomerForm;
 use App\Filament\Dashboard\Resources\Customers\Tables\CustomersTable;
 use App\Models\Customer;
@@ -49,6 +52,7 @@ class CustomerResource extends Resource
     public static function getRelations(): array
     {
         return [
+            VehiclesRelationManager::class,
             ContactsRelationManager::class,
             NotesRelationManager::class,
         ];
@@ -60,6 +64,8 @@ class CustomerResource extends Resource
             'index' => ListCustomers::route('/'),
             'create' => CreateCustomer::route('/create'),
             'edit' => EditCustomer::route('/{record}/edit'),
+            'create-vehicle' => CreateCustomerVehicle::route('/{record}/vehicles/create'),
+            'edit-vehicle' => EditCustomerVehicle::route('/{record}/vehicles/{vehicle}/edit'),
         ];
     }
 
