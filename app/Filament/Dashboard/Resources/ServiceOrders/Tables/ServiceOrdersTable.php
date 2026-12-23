@@ -5,6 +5,7 @@ namespace App\Filament\Dashboard\Resources\ServiceOrders\Tables;
 use App\Filament\Dashboard\Resources\ServiceOrders\ServiceOrderResource;
 use App\Models\ServiceOrder;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -15,6 +16,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -134,108 +136,111 @@ class ServiceOrdersTable
                     ->preload(),
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
-                Action::make('change_status')
-                    ->label('Cambiar estado')
-                    ->icon('lucide-refresh-cw')
-                    ->color('warning')
-                    ->form(function (ServiceOrder $record): array {
-                        $options = collect(ServiceOrder::statusTransitions()[$record->status] ?? [])
-                            ->mapWithKeys(fn (string $status): array => [$status => ServiceOrder::statusOptions()[$status] ?? $status])
-                            ->all();
+                ActionGroup::make([
+                    ViewAction::make(),
+                    EditAction::make(),
+                    Action::make('change_status')
+                        ->label('Cambiar estado')
+                        ->icon('lucide-refresh-cw')
+                        ->color('warning')
+                        ->form(function (ServiceOrder $record): array {
+                            $options = collect(ServiceOrder::statusTransitions()[$record->status] ?? [])
+                                ->mapWithKeys(fn (string $status): array => [$status => ServiceOrder::statusOptions()[$status] ?? $status])
+                                ->all();
 
-                        return [
-                            Select::make('status')
-                                ->label('Nuevo estado')
-                                ->options($options)
-                                ->required()
-                                ->helperText(empty($options) ? 'No hay transiciones disponibles desde el estado actual.' : null),
-                            Textarea::make('note')
-                                ->label('Nota / motivo')
-                                ->rows(3),
-                        ];
-                    })
-                    ->action(function (ServiceOrder $record, array $data): void {
-                        $newStatus = $data['status'] ?? null;
-                        if (! $newStatus || ! $record->canTransitionTo($newStatus)) {
-                            Notification::make()->title('Transición de estado no permitida.')->danger()->send();
+                            return [
+                                Select::make('status')
+                                    ->label('Nuevo estado')
+                                    ->options($options)
+                                    ->required()
+                                    ->helperText(empty($options) ? 'No hay transiciones disponibles desde el estado actual.' : null),
+                                Textarea::make('note')
+                                    ->label('Nota / motivo')
+                                    ->rows(3),
+                            ];
+                        })
+                        ->action(function (ServiceOrder $record, array $data): void {
+                            $newStatus = $data['status'] ?? null;
+                            if (! $newStatus || ! $record->canTransitionTo($newStatus)) {
+                                Notification::make()->title('Transición de estado no permitida.')->danger()->send();
 
-                            return;
-                        }
+                                return;
+                            }
 
-                        $updates = ['status' => $newStatus];
-                        $now = now();
-                        if ($newStatus === ServiceOrder::STATUS_COMPLETED && ! $record->completed_at) {
-                            $updates['completed_at'] = $now;
-                        }
-                        if ($newStatus === ServiceOrder::STATUS_DELIVERED && ! $record->delivered_at) {
-                            $updates['delivered_at'] = $now;
-                            if (! $record->completed_at) {
+                            $updates = ['status' => $newStatus];
+                            $now = now();
+                            if ($newStatus === ServiceOrder::STATUS_COMPLETED && ! $record->completed_at) {
                                 $updates['completed_at'] = $now;
                             }
-                        }
+                            if ($newStatus === ServiceOrder::STATUS_DELIVERED && ! $record->delivered_at) {
+                                $updates['delivered_at'] = $now;
+                                if (! $record->completed_at) {
+                                    $updates['completed_at'] = $now;
+                                }
+                            }
 
-                        $record->update($updates);
+                            $record->update($updates);
 
-                        $from = ServiceOrder::statusOptions()[$record->getOriginal('status')] ?? $record->getOriginal('status');
-                        $to = ServiceOrder::statusOptions()[$newStatus] ?? $newStatus;
-                        $noteContent = "Cambio de estado: {$from} → {$to}.";
-                        if (filled($data['note'] ?? null)) {
-                            $noteContent .= "\n".$data['note'];
-                        }
+                            $from = ServiceOrder::statusOptions()[$record->getOriginal('status')] ?? $record->getOriginal('status');
+                            $to = ServiceOrder::statusOptions()[$newStatus] ?? $newStatus;
+                            $noteContent = "Cambio de estado: {$from} → {$to}.";
+                            if (filled($data['note'] ?? null)) {
+                                $noteContent .= "\n".$data['note'];
+                            }
 
-                        $record->notes()->create([
-                            'tenant_id' => $record->tenant_id,
-                            'customer_id' => $record->customer_id,
-                            'user_id' => Filament::auth()->id(),
-                            'type' => 'note',
-                            'content' => $noteContent,
-                        ]);
+                            $record->notes()->create([
+                                'tenant_id' => $record->tenant_id,
+                                'customer_id' => $record->customer_id,
+                                'user_id' => Filament::auth()->id(),
+                                'type' => 'note',
+                                'content' => $noteContent,
+                            ]);
 
-                        Notification::make()->title('Estado actualizado.')->success()->send();
-                    })
-                    ->visible(fn (ServiceOrder $record): bool => ! empty(ServiceOrder::statusTransitions()[$record->status] ?? [])),
-                Action::make('add_note')
-                    ->label('Registrar nota')
-                    ->icon('lucide-sticky-note')
-                    ->color('gray')
-                    ->form([
-                        Select::make('type')
-                            ->label('Tipo')
-                            ->options([
-                                'note' => 'Nota',
-                                'interaction' => 'Interacción',
-                                'call' => 'Llamada',
-                                'visit' => 'Visita',
-                                'quote' => 'Cotización',
-                                'customer_approval' => 'Aprobación cliente',
-                            ])
-                            ->default('note')
-                            ->required(),
-                        Textarea::make('content')
-                            ->label('Contenido')
-                            ->rows(4)
-                            ->required(),
-                    ])
-                    ->action(function (ServiceOrder $record, array $data): void {
-                        $record->notes()->create([
-                            'tenant_id' => $record->tenant_id,
-                            'customer_id' => $record->customer_id,
-                            'user_id' => Filament::auth()->id(),
-                            'type' => $data['type'],
-                            'content' => $data['content'],
-                        ]);
+                            Notification::make()->title('Estado actualizado.')->success()->send();
+                        })
+                        ->visible(fn (ServiceOrder $record): bool => ! empty(ServiceOrder::statusTransitions()[$record->status] ?? [])),
+                    Action::make('add_note')
+                        ->label('Registrar nota')
+                        ->icon('lucide-sticky-note')
+                        ->color('gray')
+                        ->form([
+                            Select::make('type')
+                                ->label('Tipo')
+                                ->options([
+                                    'note' => 'Nota',
+                                    'interaction' => 'Interacción',
+                                    'call' => 'Llamada',
+                                    'visit' => 'Visita',
+                                    'quote' => 'Cotización',
+                                    'customer_approval' => 'Aprobación cliente',
+                                ])
+                                ->default('note')
+                                ->required(),
+                            Textarea::make('content')
+                                ->label('Contenido')
+                                ->rows(4)
+                                ->required(),
+                        ])
+                        ->action(function (ServiceOrder $record, array $data): void {
+                            $record->notes()->create([
+                                'tenant_id' => $record->tenant_id,
+                                'customer_id' => $record->customer_id,
+                                'user_id' => Filament::auth()->id(),
+                                'type' => $data['type'],
+                                'content' => $data['content'],
+                            ]);
 
-                        Notification::make()->title('Nota registrada.')->success()->send();
-                    }),
-                Action::make('print')
-                    ->label('Imprimir orden')
-                    ->icon('lucide-printer')
-                    ->color('gray')
-                    ->url(fn (ServiceOrder $record): string => ServiceOrderResource::getUrl('view', ['record' => $record]).'?print=1')
-                    ->openUrlInNewTab(),
-            ])
+                            Notification::make()->title('Nota registrada.')->success()->send();
+                        }),
+                    Action::make('print')
+                        ->label('Imprimir orden')
+                        ->icon('lucide-printer')
+                        ->color('gray')
+                        ->url(fn (ServiceOrder $record): string => ServiceOrderResource::getUrl('view', ['record' => $record]).'?print=1')
+                        ->openUrlInNewTab(),
+
+                ]),
+            ], position: RecordActionsPosition::BeforeCells)
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()

@@ -8,10 +8,11 @@ use App\Models\Vehicle;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
@@ -22,6 +23,7 @@ class ServiceOrderForm
     {
         return $schema->components([
             Section::make('Orden de servicio')
+                ->columnSpanFull()
                 ->columns(3)
                 ->schema([
                     TextInput::make('order_number')
@@ -68,8 +70,7 @@ class ServiceOrderForm
                         ->searchable()
                         ->preload()
                         ->required()
-                        ->disabled(fn (callable $get): bool => blank($get('customer_id')))
-                        ->helperText('Selecciona primero un cliente; solo se muestran sus vehículos.'),
+                        ->disabled(fn (callable $get): bool => blank($get('customer_id'))),
                     Select::make('status')
                         ->label('Estado')
                         ->options(fn (?ServiceOrder $record): array => $record
@@ -79,8 +80,7 @@ class ServiceOrderForm
                             : [ServiceOrder::STATUS_RECEIVED => ServiceOrder::statusOptions()[ServiceOrder::STATUS_RECEIVED]])
                         ->default(ServiceOrder::STATUS_RECEIVED)
                         ->required()
-                        ->native(false)
-                        ->helperText(fn (?ServiceOrder $record): ?string => $record ? 'Solo se permiten transiciones válidas.' : 'Las nuevas órdenes inician como Recibido.'),
+                        ->native(false),
                     Select::make('assigned_to')
                         ->label('Responsable')
                         ->options(function (): array {
@@ -96,25 +96,31 @@ class ServiceOrderForm
                         ->nullable(),
                     Hidden::make('opened_by')
                         ->default(fn (): ?int => Filament::auth()->id()),
-                    DateTimePicker::make('opened_at')
-                        ->label('Ingreso')
-                        ->default(now())
-                        ->required()
-                        ->seconds(false),
-                    DateTimePicker::make('promised_at')
-                        ->label('Entrega prometida')
-                        ->seconds(false),
-                    DateTimePicker::make('completed_at')
-                        ->label('Completada')
-                        ->seconds(false)
-                        ->disabled(),
-                    DateTimePicker::make('delivered_at')
-                        ->label('Entregada')
-                        ->seconds(false)
-                        ->disabled(),
+                    Grid::make()
+                        ->columns(4)
+                        ->columnSpanFull()
+                        ->schema([
+                            DateTimePicker::make('opened_at')
+                                ->label('Ingreso')
+                                ->default(now())
+                                ->required()
+                                ->seconds(false),
+                            DateTimePicker::make('promised_at')
+                                ->label('Entrega prometida')
+                                ->seconds(false),
+                            DateTimePicker::make('completed_at')
+                                ->label('Completada')
+                                ->seconds(false)
+                                ->disabled(),
+                            DateTimePicker::make('delivered_at')
+                                ->label('Entregada')
+                                ->seconds(false)
+                                ->disabled(),
+                        ]),
                 ]),
             Section::make('Detalles del vehículo')
                 ->columns(2)
+                ->columnSpanFull()
                 ->schema([
                     TextInput::make('odometer')
                         ->label('Kilometraje')
@@ -132,33 +138,31 @@ class ServiceOrderForm
                         ->native(false),
                 ]),
             Section::make('Trabajo')
+                ->columnSpanFull()
                 ->schema([
-                    Textarea::make('customer_complaint')
+                    MarkdownEditor::make('customer_complaint')
                         ->label('Motivo / falla reportada')
                         ->required()
-                        ->rows(3)
                         ->columnSpanFull(),
-                    Textarea::make('diagnosis')
+                    MarkdownEditor::make('diagnosis')
                         ->label('Diagnóstico')
-                        ->rows(3)
                         ->columnSpanFull(),
-                    Textarea::make('work_performed')
+                    MarkdownEditor::make('work_performed')
                         ->label('Trabajo realizado')
-                        ->rows(3)
                         ->columnSpanFull(),
-                    Textarea::make('internal_notes')
+                    MarkdownEditor::make('internal_notes')
                         ->label('Notas internas')
-                        ->rows(3)
                         ->columnSpanFull(),
                 ]),
             Section::make('Conceptos / renglones')
+                ->columnSpanFull()
                 ->schema([
                     Repeater::make('items')
                         ->relationship()
                         ->label('Renglones')
                         ->defaultItems(0)
                         ->addActionLabel('Agregar renglón')
-                        ->columns(6)
+                        ->columns(4)
                         ->schema([
                             Select::make('type')
                                 ->label('Tipo')
@@ -206,6 +210,7 @@ class ServiceOrderForm
                         ->columnSpanFull(),
                 ]),
             Section::make('Totales')
+                ->columnSpanFull()
                 ->columns(4)
                 ->schema([
                     TextInput::make('subtotal')->label('Subtotal')->numeric()->disabled()->dehydrated(false)->default(0),
